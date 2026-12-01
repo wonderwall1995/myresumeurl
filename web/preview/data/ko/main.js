@@ -305,7 +305,7 @@ export const mainPage = {
                     },
                     {
                       text: "② Test Checklist 생성 자동화 프로세스의 Hermes Agent Hook 연동",
-                      sub: ["▸ 개별 PR의 Diff 전체 & Commit Diff 대상 Test Checklist 생성 자동화의 Hermes Agent 연동", "▸ PR 대상 Test Checklist 생성 프로세스의 CLI 수동 호출 방식에서의 번거로움 확인", "⇒ Slack Bot 알 발 Agent 분석 세션 생성 요청 및 해석 진행으로의 전환"],
+                      sub: ["▸ 개별 PR의 Diff 전체 & Commit Diff 대상 Test Checklist 생성 자동화의 Hermes Agent 연동", "▸ PR 대상 Test Checklist 생성 프로세스의 CLI 수동 호출 방식에서의 번거로움 확인", "⇒ Slack Bot 발 Agent 분석 세션 생성 요청 및 해석 진행으로의 전환"],
                     },
                   ],
                 },
