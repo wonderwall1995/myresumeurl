@@ -10,16 +10,10 @@ export const portfolioPage = {
   ],
   header: {
     name: "홍웅기 | 포트폴리오",
-    // 사진과 연락처 줄(s00-header-row)을 화면에서 숨긴다. 연락처는 사이드바에 나온다. (사용자 요청)
-    // 인쇄(PDF)에서는 이름, 사진, 연락처, 문서 링크가 첫 쪽(표지)에 나온다. PDF로도 제출하기 때문이다. (사용자 요청)
+    // 사진과 연락처 줄(s00-header-row)을 그리지 않는다. 연락처는 화면의 사이드바에만 나온다. (사용자 요청)
+    // 인쇄(PDF)에서는 머리말 전체를 숨겨 프로젝트만 나온다. 이력서와 함께 내기 때문이다. (사용자 요청)
     hideRow: true,
     contact: ["ltwayne0@gmail.com", "010-5163-3024", "https://github.com/wonderwall1995", "www.linkedin.com/in/hwk5070252b6"],
-    photo: { src: "/images/profile.jpg", alt: "홍웅기 프로필 사진" },
-    // 문서 링크 줄. 이력서와 같다. PDF에서도 눌러 열 수 있게 전체 주소로 쓴다.
-    docLinks: [
-      { label: "이력서 URL", url: "https://resume-hwk.ltwayne0.workers.dev/main" },
-      { label: "포트폴리오 URL", url: "https://resume-hwk.ltwayne0.workers.dev/portfolio" },
-    ],
   },
   sections: [
     {

@@ -127,18 +127,16 @@ export function renderHeader(root, data, id) {
   if (!data.name) return;
 
   root.append(el("h1", { text: data.name, attrs: testAttr(partId(id, "name")), edit: "header.name" }));
-  // hideRow가 참이면 | 사진 | 연락처 | 줄을 화면에서 숨긴다. (포트폴리오 페이지, 사용자 요청) 연락처는 사이드바가 보여 준다.
-  // 인쇄에서는 줄이 나오고, 머리말 전체가 첫 쪽(표지)이 된다. (print.css의 .site-header-compact)
-  // PDF로도 제출하므로 이름, 연락처, 문서 링크가 종이에 있어야 하기 때문이다. (사용자 요청)
-  const row = el("div", { className: "header-row", attrs: testAttr(partId(id, "row")) }, [
-    createPhotoSlot(data.photo, id),
-    createContactBody(data.contact, id, data.resumeLink, data.docLinks),
-  ].filter(Boolean));
-  if (data.hideRow) {
-    root.classList.add("site-header-compact");
-    row.classList.add("header-row-print-only");
+  // hideRow가 참이면 | 사진 | 연락처 | 줄을 그리지 않는다. (포트폴리오 페이지, 사용자 요청) 연락처는 사이드바가 보여 준다.
+  // 이 머리말은 인쇄에서 통째로 숨긴다. (print.css의 .site-header-compact)
+  // 포트폴리오는 이력서와 함께 내므로 PDF에는 프로젝트만 넣는다. 인적사항과 사진은 이력서에 있다. (사용자 요청)
+  if (data.hideRow) root.classList.add("site-header-compact");
+  else {
+    root.append(el("div", { className: "header-row", attrs: testAttr(partId(id, "row")) }, [
+      createPhotoSlot(data.photo, id),
+      createContactBody(data.contact, id, data.resumeLink, data.docLinks),
+    ].filter(Boolean)));
   }
-  root.append(row);
   const about = createAbout(data.about, id);
   if (about) root.append(about);
 }
