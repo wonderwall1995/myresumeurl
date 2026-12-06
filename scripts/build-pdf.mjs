@@ -229,6 +229,11 @@ if (onlyPage) {
       await browser.send("Emulation.setDeviceMetricsOverride", { width: shotWidth, height: 900, deviceScaleFactor: 1, mobile: shotWidth < 800 });
       await browser.send("Page.navigate", { url: `http://127.0.0.1:${port}/${onlyPage}` });
       await sleep(3000);
+      // --bottom: 맨 아래까지 내린 상태를 찍는다.
+      if (process.argv.includes("--bottom")) {
+        await browser.send("Runtime.evaluate", { expression: "document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, document.documentElement.scrollHeight)" });
+        await sleep(500);
+      }
       const { data } = await browser.send("Page.captureScreenshot", { format: "png" });
       writeFileSync(out, Buffer.from(data, "base64"));
       console.log(`[화면] ${onlyPage}: 폭 ${shotWidth}px -> ${out}`);
