@@ -142,7 +142,7 @@ export const mainPage = {
                       sub: ["App - PC 간 정보 Subscription 여부, Push 알림, 실시간 Notification 검증", "수술 & 시술 중 마약류 처방, 처방전(Rx) 내 제형 산술식 대상 비즈니스 리스크 검증"],
                     },
                     {
-                      text: "◆ 위기 관리",
+                      text: "※ 위기 관리",
                       sub: ["⇒ 리소스 부족으로 전체 Fix 불가, **대체 기능, 접근 경로 기준 Known Issue 선별** 후 리스크 이슈만 Fix", "⇒ 정해진 기한 내 배포, 잔여 Minor 이슈 후속 패치 요청 및 사업부, C레벨 사전 공유"],
                     },
                   ],
