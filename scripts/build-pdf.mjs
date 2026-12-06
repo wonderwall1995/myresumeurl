@@ -131,9 +131,11 @@ async function openBrowser() {
 
 // 페이지를 열고 이력서가 다 그려질 때까지 기다린 뒤 PDF 데이터를 반환한다.
 // 준비가 끝나지 않거나 페이지를 열지 못하면 오류로 멈춘다. (오류 화면을 PDF로 저장하지 않기 위해서이다.)
-const READY_EXPRESSION = `Boolean(document.querySelector('[data-testid="s00-header"]')) && Boolean(document.querySelector('[data-testid="s02-career"]')) && document.fonts.status === "loaded"`;
+// section은 머리말과 함께 그려져야 하는 섹션의 이름표이다. 이력서는 s02-career, 포트폴리오는 s03-projects.
+const readyExpression = (section) => `Boolean(document.querySelector('[data-testid="s00-header"]')) && Boolean(document.querySelector('[data-testid="${section}"]')) && document.fonts.status === "loaded"`;
 
-async function printPdf(browser, url, landscape) {
+async function printPdf(browser, url, landscape, section = "s02-career") {
+  const READY_EXPRESSION = readyExpression(section);
   const navigation = await browser.send("Page.navigate", { url });
   if (navigation.errorText) throw new Error(`페이지를 열지 못함: ${url} (${navigation.errorText})`);
   let ready = false;
@@ -206,6 +208,30 @@ async function generate(hash) {
 //   브라우저가 없으면(예: Cloudflare 빌드) 저장소의 PDF를 그대로 쓰고 경고만 남긴다. 오래된 PDF는 pnpm check가 잡는다.
 // 옵션이 없으면(pnpm pdf) 항상 새로 만들고, 실패하면 오류로 끝난다.
 const auto = process.argv.includes("--auto");
+
+// --page <html> --out <파일>: 확인용. 페이지 하나를 A4 세로로 인쇄해 지정한 파일에만 쓴다. 저장소의 PDF와 manifest는 바꾸지 않는다.
+// 예: pnpm pdf --page portfolio.html --out C:/temp/portfolio.pdf (기다릴 섹션은 --section, 기본 s03-projects)
+const argValue = (name) => {
+  const index = process.argv.indexOf(name);
+  return index >= 0 ? process.argv[index + 1] : undefined;
+};
+const onlyPage = argValue("--page");
+if (onlyPage) {
+  const out = argValue("--out");
+  if (!out || !/^[\w-]+\.html$/.test(onlyPage)) throw new Error("사용법: --page <이름.html> --out <파일 경로>");
+  await build();
+  const { server, port } = await serveDist();
+  const browser = await openBrowser();
+  try {
+    const buffer = await printPdf(browser, `http://127.0.0.1:${port}/${onlyPage}`, false, argValue("--section") ?? "s03-projects");
+    writeFileSync(out, buffer);
+    console.log(`[PDF] ${onlyPage}: ${describe(buffer).pages}쪽 -> ${out}`);
+  } finally {
+    browser.close();
+    server.close();
+  }
+  process.exit(0);
+}
 
 await build();
 const hash = hashPdfInputs(distDir);

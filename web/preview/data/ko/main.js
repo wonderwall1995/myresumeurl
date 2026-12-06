@@ -28,7 +28,7 @@ export const mainPage = {
       heading: "About me…",
       text: [
         "**저는…**\n동물병원 의료 차트(EMR) 기반 스타트업, 벳칭에서 2년 6개월을 근무한 QA 홍웅기입니다.\nQA가 없던 40인 미만 스타트업에서 QA 0 to 1 프로세스 확립을 완료했고, Lead로 발탁된 이후 1년 동안 2인 팀을 리딩했습니다.",
-        "**주요 성과**\n- 입사 초기 VOC, 이슈, 테스트 범주 대비 72%로 측정된 품질 지표를 사내 협업을 통해 2년 동안 92%로 향상\n- 스레드(타임라인) 프로젝트 약 820개 동작 회귀 E2E 테스트, 릴리즈 전 129개 이슈 탐지 및 Fix, 릴리즈 후 이슈 2건 (릴리즈 전 이슈 탐지율 98%)\n- 경쟁사 제품 마이그레이션 데이터 대상 무결성 수치를 최초 67%로 정의, 협업하여 82%까지 향상\n- Playwright 병렬 실행 & Prisma · PostgreSQL 기반 216개 약제 산술 케이스 자동화 검증 구현\n- Github Project BTS 구축 및 Slack Bot 이슈 알림으로 입사 전 존재하던 Major 이슈 17건 감소",
+        "**주요 성과**\n- 입사 초기 VOC, 이슈, 테스트 범주 대비 72%로 측정된 품질 지표를 사내 협업을 통해 2년 동안 92%로 향상\n- 스레드(타임라인) 프로젝트 릴리즈 전 이슈 탐지율 98% (129건 사전 탐지 및 Fix, 릴리즈 후 2건)\n- 경쟁사 제품 마이그레이션 데이터 대상 무결성 수치를 최초 67%로 정의, 협업하여 82%까지 향상\n- Playwright 병렬 실행 & Prisma · PostgreSQL 기반 216개 약제 산술 케이스 자동화 검증 구현\n- Github Project BTS 구축 및 Slack Bot 이슈 알림으로 입사 전 존재하던 Major 이슈 17건 감소",
         "**업무 개요**\n- 의료 전문직 B2B 대상 EMR, CRM, ERP 솔루션에서 전체 제품에 대한 품질을 총괄했습니다.\n- Shift-left 기반의 QA 업무를 구축, Agile 방식의 프로젝트에서 PR을 묶은 Iteration 단위로 QA를 진행했습니다.\n- 복약 지도 및 마약류 관리 프로세스와 같이 비즈니스 리스크가 있을 기능의 품질 보증 경험이 있습니다.\n- Agent 도입 시 LLM이 참조할 업무 맥락의 기록, 프로젝트 간 오케스트레이션에 비중을 둡니다.",
       ],
     },
@@ -231,7 +231,7 @@ export const mainPage = {
                 {
                   label: "그 외 프로젝트",
                   items: [
-                    "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트 (STT 녹음 품질, LLM 요약 필터링 프롬프트 검증)",
+                    "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트 (녹음 품질, 요약 필터링 검증)",
                     "Hermes Agent 기반 팀 업무 보고 & 스크럼 공유 자동화, 프로젝트 오케스트레이션 초기 구축",
                     "DBViewer Tagger (LLM 맥락 문서 작성), TestGate (PR Diff 기반 테스트 결과 평가) 기획",
                     "TypeScript UI/UX 코드 내 data-testid 색인 작업, AST 자동화 코드 기반 testId 색인 서비스 배포",
@@ -262,8 +262,8 @@ export const mainPage = {
       type: "etc",
       heading: "프로젝트",
       items: [
-        { text: "**Test-Architect** (알파)", sub: ["테스트가 없는 웹 제품에 AI 에이전트가 사람과 대화하며 테스트 체계를 세우는 범용 하네스, Playwright API & 페이지별 Spec 생성, 구조 관문"] },
-        { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현, Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma · PostgreSQL Fixture"] },
+        { text: "**Test-Architect** (알파)", sub: ["테스트가 없는 웹 제품에 AI 에이전트가 사람과 대화하며 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문"] },
+        { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma · PostgreSQL Fixture"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
         { text: "**GitHub App**", sub: ["GitHub 이벤트를 Hermes Agent와 개별 프로젝트에 전달, PR 코멘트 명령어(/qa) 감지 및 결과 게시"] },
