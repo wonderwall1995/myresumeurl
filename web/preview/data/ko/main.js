@@ -225,16 +225,22 @@ export const mainPage = {
               role: "그 외",
               period: "2024.03 - 2026.08",
               groups: [
+                // 그 외 프로젝트를 제품 프로젝트와 QA 프로젝트 두 묶음으로 나눈다. 묶음 안은 시작 시기의 최신순이다. (사용자 요청)
                 {
-                  label: "그 외 프로젝트",
+                  label: "제품 프로젝트",
                   items: [
                     "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트 (녹음 품질, 요약 필터링 검증)",
-                    "Hermes Agent 기반 팀 업무 보고 & 스크럼 공유 자동화, 프로젝트 오케스트레이션 초기 구축",
-                    "DBViewer Tagger (LLM 맥락 문서 작성), TestGate (PR Diff 기반 테스트 결과 평가) 기획",
-                    "TypeScript UI/UX 코드 내 data-testid 색인 작업, AST 자동화 코드 기반 testId 색인 서비스 배포",
-                    "EC2 라우팅 기반 Test Checklist 생성 자동화 서비스 기획 및 배포",
                     "통원 입원 의무 차트, CRM, 리셉션 수납 및 결제, 약물 재고(ERP), NIMS 연동 마약류 프로세스 검증",
                     "서드파티 영상 및 검진 장비 연동, 대형 병원 분점 그룹화, Mobile 펜 차트, 세무 회계 통계 산출 검증",
+                  ],
+                },
+                {
+                  label: "QA 프로젝트",
+                  items: [
+                    "Hermes Agent 기반 팀 업무 보고 & 스크럼 공유 자동화, 프로젝트 오케스트레이션 초기 구축",
+                    "DBViewer Tagger (LLM 맥락 문서 작성), TestGate (PR Diff 기반 테스트 결과 평가) 기획",
+                    "EC2 라우팅 기반 Test Checklist 생성 자동화 서비스 기획 및 배포",
+                    "TypeScript UI/UX 코드 내 data-testid 색인 작업, AST 자동화 코드 기반 testId 색인 서비스 배포",
                   ],
                 },
               ],
