@@ -1,5 +1,6 @@
-// 이력서(main) 내용. 2쪽 분량을 목표로 줄인 판이다. (2026-12-06)
-// 경력 기술(s09-career-demo)은 career.js(경력 기술서 페이지), 프로젝트(s03-projects)는 portfolio.js(포트폴리오 페이지)로 옮겼다.
+// 이력서 + 경력 기술서 내용. 한 문서로 합치고 줄인 판이다. (2026-12-06)
+// 1쪽: 인적사항, About me(주요 성과), Skills, 학력. 2쪽부터: 경력 기술(직책 요약 + 주요 프로젝트 6개 + 그 외 프로젝트), 프로젝트 요약.
+// 프로젝트 상세(s03-projects)는 portfolio.js(포트폴리오 페이지)에 있다.
 // pnpm preview로 실행하면 public/data/ko/main.js 대신 이 파일이 사용된다.
 // 형식 규칙은 public/data/ko/main.js의 주석과 같다.
 export const mainPage = {
@@ -8,7 +9,7 @@ export const mainPage = {
   sidebar: { name: "홍웅기" },
   toc: [
     { label: "인적사항", target: "s00-header" },
-    { label: "이력", target: "s02-career-worklist-heading" },
+    { label: "경력 기술", target: "s02-career-worklist-heading" },
     // { label: "자기소개", target: "s01-intro" }, // 자기소개 숨김 (2026-11-26)
   ],
   header: {
@@ -18,9 +19,8 @@ export const mainPage = {
     contact: ["ltwayne0@gmail.com", "010-5163-3024", "https://github.com/wonderwall1995", "www.linkedin.com/in/hwk5070252b6"],
     // 웹 이력서 링크. 사진 오른쪽 칸의 맨 위(이메일 위)에 한 줄로 나온다. 글자가 링크이고 주소는 보이지 않는다. (PDF로 제출할 때 웹 이력서를 열 수 있게)
     resumeLink: { label: "이력서 Web 링크", url: "https://resume-hwk.ltwayne0.workers.dev/main" },
-    // 문서 링크 줄. 웹 이력서 링크 아래에 나온다. 경력 기술서와 포트폴리오 페이지로 연결한다.
+    // 문서 링크 줄. 웹 이력서 링크 아래에 나온다. 포트폴리오 페이지로 연결한다.
     docLinks: [
-      { label: "경력 기술서", url: "https://resume-hwk.ltwayne0.workers.dev/career" },
       { label: "포트폴리오", url: "https://resume-hwk.ltwayne0.workers.dev/portfolio" },
     ],
     // About me. 사진과 연락처 줄 아래에 나오는 별도 영역. 단락은 문자열(줄바꿈은 \n)이다.
@@ -28,7 +28,7 @@ export const mainPage = {
       heading: "About me…",
       text: [
         "**저는…**\n동물병원 의료 차트(EMR) 기반 스타트업, 벳칭에서 2년 6개월을 근무한 QA 홍웅기입니다.\nQA가 없던 40인 미만 스타트업에서 QA 0 to 1 프로세스 확립을 완료했고, Lead로 발탁된 이후 1년 동안 2인 팀을 리딩했습니다.",
-        "**주요 성과**\n- 입사 초기 VOC, 이슈, 테스트 범주 대비 72%로 측정된 품질 지표를 사내 협업을 통해 2년 동안 92%로 향상\n- 스레드(타임라인) 프로젝트 릴리즈 전 129개 이슈 산출 및 Fix, 릴리즈 후 사전 탐지 이슈 대비 98%의 이슈 탐지율 달성\n- 경쟁사 제품 마이그레이션 데이터 대상 무결성 수치를 최초 67%로 정의, 협업하여 82%까지 향상\n- Playwright 병렬 실행 & Prisma · PostgreSQL 기반 216개 약제 산술 케이스 자동화 검증 구현\n- Github Project BTS 구축 및 Slack Bot 이슈 알림으로 입사 전 존재하던 Major 이슈 17건 감소",
+        "**주요 성과**\n- 입사 초기 VOC, 이슈, 테스트 범주 대비 72%로 측정된 품질 지표를 사내 협업을 통해 2년 동안 92%로 향상\n- 스레드(타임라인) 프로젝트 약 820개 동작 회귀 E2E 테스트, 릴리즈 전 129개 이슈 탐지 및 Fix, 릴리즈 후 이슈 2건 (릴리즈 전 이슈 탐지율 98%)\n- 경쟁사 제품 마이그레이션 데이터 대상 무결성 수치를 최초 67%로 정의, 협업하여 82%까지 향상\n- Playwright 병렬 실행 & Prisma · PostgreSQL 기반 216개 약제 산술 케이스 자동화 검증 구현\n- Github Project BTS 구축 및 Slack Bot 이슈 알림으로 입사 전 존재하던 Major 이슈 17건 감소",
         "**업무 개요**\n- 의료 전문직 B2B 대상 EMR, CRM, ERP 솔루션에서 전체 제품에 대한 품질을 총괄했습니다.\n- Shift-left 기반의 QA 업무를 구축, Agile 방식의 프로젝트에서 PR을 묶은 Iteration 단위로 QA를 진행했습니다.\n- 복약 지도 및 마약류 관리 프로세스와 같이 비즈니스 리스크가 있을 기능의 품질 보증 경험이 있습니다.\n- Agent 도입 시 LLM이 참조할 업무 맥락의 기록, 프로젝트 간 오케스트레이션에 비중을 둡니다.",
       ],
     },
@@ -55,46 +55,27 @@ export const mainPage = {
           "Grafana, Jmeter, Postman",
         ],
       },
-      // Worklist 제목은 관심 분야 아래, 카드(경력 목록) 위에 나온다.
-      worklistHeading: "이력",
+      // Worklist 제목은 관심 분야 아래, 카드(경력 목록) 위에 나온다. 목차 "경력 기술"의 대상이고 인쇄에서 새 쪽의 시작이다.
+      worklistHeading: "경력 기술",
       cards: [
         {
           no: 1,
           company: "벳칭 (Vetching)",
           // 기업명 아래에 한 번 나오는 설명 (제품)
           description: "**B2B 동물병원 EMR - CRM - ERP Web/App 차트**\n**(PlusVet & PlusVetM)**",
-          // 직책이 바뀐 경력. 직책마다 묶음(소제목과 항목 목록)이 나온다. 상세는 경력 기술서 페이지(career.js)에 있다.
+          // 직책 요약 2행, 구분선, 주요 프로젝트 6행(최신순), 그 외 프로젝트 1행.
+          // 주요 프로젝트는 한 일(▸)과 결과(◆ 결과, ⇒)로 줄였다. 원문은 git 기록(커밋 2dc11ed의 web/preview/data/ko/career.js)에 있다.
           roles: [
             {
               role: "QA Lead",
               period: "2025.09 - 2026.08\n(1년)",
               groups: [
                 {
-                  label: "프로세스",
+                  label: "담당 업무",
                   items: [
                     "2인 QA 팀 구성 및 일일 스크럼 운영",
                     "사내 타운홀 미팅 QA 자료 발표 및 부서 KPI OKR 제시",
                     "팀 내 사이드 프로젝트 명세, Gluework 요구 정의",
-                  ],
-                },
-                {
-                  label: "프로젝트",
-                  items: [
-                    "스레드 - 원내 업무 기록 및 알림 타임라인 프로젝트 품질 책임 (릴리즈 전 129개 이슈 Fix)",
-                    "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트",
-                    "EMR - Subscription API 기반 진료 및 조제 업무 통일 프로젝트",
-                    "대형 병원 분점 그룹화 기획, UI - DB 간 데이터 정합성 검증",
-                    "고객 병원 세무, 회계 편의 목적 통계 산출 프로젝트",
-                    "Mobile 펜 차트 프로젝트 사용성 및 기기 호환 검증",
-                  ],
-                },
-                {
-                  label: "부서 내부 프로젝트",
-                  items: [
-                    "AST 자동화 코드 기반 testId 색인 서비스 배포",
-                    "Hermes Agent 기반 팀 업무 보고 자동화, 프로젝트 오케스트레이션 초기 구축",
-                    "DBViewer Tagger - DB 컬럼 CSV Parser, LLM 맥락 문서 작성 프로젝트 기획",
-                    "Context docs & PR Diff 기반 테스트 결과 평가 서비스 TestGate 기획",
                   ],
                 },
               ],
@@ -104,31 +85,159 @@ export const mainPage = {
               period: "2024.03 - 2025.09\n(1년 6개월)",
               groups: [
                 {
-                  label: "프로세스",
-                  items: ["Context Driven - Shift-Left QA 업무 프로세스 확립", "비즈니스 리스크 기반 기획 검수", "제품 품질 지표 정의 및 계측 문서 C레벨 보고", "제품별 테스트 케이스 & 시나리오 작성", "App/Web 제품 릴리즈 책임", "제품 본부 입사자 대상 제품 OJT 책임"],
-                },
-                {
-                  label: "프로젝트",
+                  label: "담당 업무",
                   items: [
-                    "수의사 및 환자 스케줄링 관리 시스템, Naver 예약 & LG AICC 콜센터 스케줄링 연동 검증",
-                    "원내 그룹 채팅 & DM 메신저 시스템 (릴리즈 전 51개 버그성 이슈 탐지, 약 240 TestCase 작성)",
-                    "원내 약물 조제 및 처방 약제 프로세스, 약물 재고 및 처방 관리(ERP) 시스템",
-                    "NIMS 연동 마약류 구매, 투약, 폐기 프로세스 검수",
-                    "통원 입원 의무 차트, 고객 및 환자 연락 관리(CRM), 리셉션 수납 및 결제 시스템 검증",
-                    "서드파티 영상 및 검진 장비 연동, 예약자 대기 현황 웹 · 태블릿 자동 접수 앱 검증",
+                    "Context Driven - Shift-Left QA 업무 프로세스 확립",
+                    "제품 품질 지표 정의 및 계측 문서 C레벨 보고",
+                    "비즈니스 리스크 기반 기획 검수, 제품별 테스트 케이스 & 시나리오 작성",
+                    "App/Web 제품 릴리즈 책임, 제품 본부 입사자 대상 제품 OJT 책임",
+                    "거래처 및 대학 병원 대상 경쟁 제품 마이그레이션 데이터(CSV) 무결성 검증 책임 (67% → 82%)",
                   ],
                 },
+              ],
+            },
+            "---",
+            {
+              role: "제품 프로젝트",
+              period: "2026.03 - 2026.05\nQA Lead",
+              groups: [
                 {
-                  label: "사업 영역",
-                  items: ["거래처 및 대학 병원 대상 경쟁 제품 마이그레이션 데이터(CSV) 무결성 검증 책임 (67% → 82%)"],
-                },
-                {
-                  label: "부서 내부 프로젝트",
+                  label: "스레드 - 원내 업무 기록 및 알림 타임라인 프로젝트",
                   items: [
-                    "TypeScript UI/UX 코드 내 testId 색인 작업",
-                    "Web - App 양방향 자동화 시나리오 구축 (Prisma & PostgreSQL, 216개 약제 산술 케이스)",
-                    "Jenkins 트리거 & GitHub Webhook 기반 Slack Bot 업무 - 이슈 알림 일원화",
+                    {
+                      text: "6개월간의 개발 기간 종료, 10일 QA 기간 중 팀 내 업무 조율 및 계획",
+                      sub: ["▸ 원내 User Event 시나리오상 Notification의 코드 반영 여부 정합성 우선 검증", "▸ 개발팀과의 Pair 테스트를 위한 테스트 시나리오 작성, 탐색적 테스팅 방법 교육"],
+                    },
+                    {
+                      text: "타임라인 내 CRUD 동작에 따른 회귀 E2E 테스트",
+                      sub: ["▸ Event Listener 코드의 전체 리스트업 이후 약 820개 Test Row 동작 대상 회귀 테스트 진행"],
+                    },
+                    {
+                      text: "◆ 결과",
+                      sub: ["⇒ **릴리즈 전 129개 이슈 탐지 및 Fix**, 릴리즈 후 이슈 2건 - **릴리즈 전 이슈 탐지율 98%**", "⇒ 업무 성과에 따른 6일 포상 휴가 수상"],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              role: "제품 프로젝트",
+              period: "2025.09 - 2026.02\nQA Lead",
+              groups: [
+                {
+                  label: "EMR - Subscription API 기반 진료 및 조제 업무 통일 프로젝트",
+                  items: [
+                    {
+                      text: "기획 리뷰를 위한 협력 동물병원 현장 답사",
+                      sub: ["▸ 진료실 조제실 공간 분리에 따라 병원 업무 맥락이 끊기는 케이스 확인", "⇒ 1인 병원 및 대형 병원 대상 개별 케이스 사용성 분석 및 편의성 측면 시나리오 작성"],
+                    },
+                    {
+                      text: "실시간 조제 상태에 따른 원내 차트 사용자별 시나리오 테스트",
+                      sub: ["▸ App - PC 간 정보 Subscription 여부, Push 알림, 실시간 Notification 검증", "▸ 수술 & 시술 중 마약류 처방, 처방전(Rx) 내 제형 산술식 대상 비즈니스 리스크 검증"],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              role: "제품 프로젝트",
+              period: "2025.01 - 2025.06\nQA Manager",
+              groups: [
+                {
+                  label: "EMR - 동물병원 원내 DM & 그룹 채팅방 메신저 기능 프로젝트",
+                  items: [
+                    {
+                      text: "결정 테이블 & 경계값 분석 기반 기획 정책의 개발 내용 대상 검증",
+                      sub: ["▸ 미디어 저장 및 재생, 메시지 수정 및 삭제 정책의 에지 케이스, 채팅 길이 경계값 결함 리포트", "▸ 신설 메시지 서버(MongoDB)의 데이터 정합성 결함 및 실시간 Subscription 서버 결함 탐지"],
+                    },
+                    {
+                      text: "◆ 결과",
+                      sub: ["⇒ 약 240 TestCase 작성, **릴리즈 전** 51개의 버그성 이슈 탐지"],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              role: "QA 프로젝트",
+              period: "2024.11 - 2025.01\nQA Manager",
+              groups: [
+                {
+                  label: "Web - App 양방향 자동화 시나리오 구축 (Prisma · PostgreSQL)",
+                  items: [
+                    {
+                      text: "환자 처방 조제에 필요한 방정식 산술 및 CRUD 관련 기능 자동화 코드 작성",
+                      sub: ["▸ DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "▸ 12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "▸ AWS EC2 인스턴스 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma · PostgreSQL로 공유"],
+                    },
+                    {
+                      text: "◆ 결과",
+                      sub: ["⇒ 축종 (개, 고양이) x 18 종류 제형 x 6 종류 측정 기준, **216개 약제 산술 케이스 자동화 검증 구현**"],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              role: "QA 프로젝트",
+              period: "2024.11 - 2024.12\nQA Manager",
+              groups: [
+                {
+                  label: "Jenkins - Github Webhook 기반 Slack Bot 연동 이슈 리포팅",
+                  items: [
+                    {
+                      text: "사내 Github 도구 일원화 요청 - Github Project의 BTS 채택",
+                      sub: ["▸ Google 스프레드 시트 기반 이슈 리포트 도구의 개발 본부 내 사용 어려움 확인", "▸ BTS상 이슈를 기능별로 엮어 수요일마다 Jenkins 파이프라인으로 Slack 채널 공유"],
+                    },
+                    {
+                      text: "Github Webhook 연동",
+                      sub: ["▸ Github Issue의 Json 문서화, 사업부 포함 전사 대상 Slack Bot 정보 공유 파이프라인 구현", "▸ PR Reviewer의 QA 등록 시 QA 측 업무 요청 알림, 중복 알림 추적 처리"],
+                    },
+                    {
+                      text: "◆ 결과",
+                      sub: ["⇒ **입사 전 존재하던 17건 Major 이슈 감소**"],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              role: "제품 프로젝트",
+              period: "2024.03 - 2024.10\nQA Manager",
+              groups: [
+                {
+                  label: "CRM - 스케줄링 기능 일원화 · 고도화 프로젝트 (Naver 예약 & LG AICC 콜센터 연동)",
+                  items: [
+                    {
+                      text: "Naver 예약 & LG AICC 외부 스케줄 등록 프로세스 구축 협업 중 자사 품질 책임",
+                      sub: ["▸ 약 320 TestCase 작성, 스케줄링 호환을 위한 자사 제품 전체 E2E UI/UX 테스트 진행"],
+                    },
+                    {
+                      text: "보호자 FollowUp - 진료 후 스케줄러 내 환자 가예약 서비스",
+                      sub: ["▸ 디자인, TestCase 부재 상황에서 개발자 및 QA 2인이 페어로 개발 & 테스트 진행", "▸ 스케줄링 테이블 경계값 분석, DB 내 마이그레이션된 Date 경계값 오차 범위 리포트"],
+                    },
+                    {
+                      text: "◆ 결과",
+                      sub: ["⇒ 비즈니스 리스크로 판단될 결함 포함, 이슈별 심각도 판단 보고서 작성", "⇒ 대체 기능, 대체 경로, 비즈니스 리스크 기준의 **릴리즈 조건 개념 사내 확립**"],
+                    },
+                  ],
+                },
+              ],
+            },
+            "---",
+            {
+              role: "그 외",
+              period: "2024.03 - 2026.08",
+              groups: [
+                {
+                  label: "그 외 프로젝트",
+                  items: [
+                    "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트 (STT 녹음 품질, LLM 요약 필터링 프롬프트 검증)",
+                    "Hermes Agent 기반 팀 업무 보고 & 스크럼 공유 자동화, 프로젝트 오케스트레이션 초기 구축",
+                    "DBViewer Tagger (LLM 맥락 문서 작성), TestGate (PR Diff 기반 테스트 결과 평가) 기획",
+                    "TypeScript UI/UX 코드 내 data-testid 색인 작업, AST 자동화 코드 기반 testId 색인 서비스 배포",
                     "EC2 라우팅 기반 Test Checklist 생성 자동화 서비스 기획 및 배포",
+                    "통원 입원 의무 차트, CRM, 리셉션 수납 및 결제, 약물 재고(ERP), NIMS 연동 마약류 프로세스 검증",
+                    "서드파티 영상 및 검진 장비 연동, 대형 병원 분점 그룹화, Mobile 펜 차트, 세무 회계 통계 산출 검증",
                   ],
                 },
               ],
@@ -141,18 +250,19 @@ export const mainPage = {
       id: "s07-education",
       type: "education",
       heading: "학력",
-      // 경력 섹션의 Skills 아래, 이력 제목 바로 위에 놓인다. 목차의 인적사항 구간에 속한다. (사용자 요청)
+      // 경력 섹션의 Skills 아래, 경력 기술 제목 바로 위에 놓인다. 목차의 인적사항 구간에 속한다. (사용자 요청)
       placeBefore: "s02-career-worklist-heading",
       cards: [
         { no: 1, title: "강원대학교 컴퓨터공학과", body: "2014.03 - 2020.08 | 학사 졸업" },
       ],
     },
-    // 프로젝트 요약. 이력 아래에 이어서 나온다. 사진, 링크, 회고는 포트폴리오 페이지(portfolio.js)에 있다.
+    // 프로젝트 요약. 경력 기술 아래에 이어서 나온다. 상세는 포트폴리오 페이지(portfolio.js)에 있다.
     {
       id: "s05-etc",
       type: "etc",
       heading: "프로젝트",
       items: [
+        { text: "**Test-Architect** (알파)", sub: ["테스트가 없는 웹 제품에 AI 에이전트가 사람과 대화하며 테스트 체계를 세우는 범용 하네스, Playwright API & 페이지별 Spec 생성, 구조 관문"] },
         { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현, Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma · PostgreSQL Fixture"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },

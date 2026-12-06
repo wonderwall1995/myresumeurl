@@ -26,7 +26,6 @@ function countFiles(dir) {
 // 미리 그리는 페이지 목록. html 파일, 데이터 파일, 데이터 이름이다. 데이터 파일이 없는 페이지는 건너뛴다.
 export const PAGES = [
   { html: "main.html", data: "data/ko/main.js", name: "mainPage" },
-  { html: "career.html", data: "data/ko/career.js", name: "careerPage" },
   { html: "portfolio.html", data: "data/ko/portfolio.js", name: "portfolioPage" },
 ];
 
