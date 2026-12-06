@@ -1,5 +1,5 @@
 // 이력서 + 경력 기술서 내용. 한 문서로 합치고 줄인 판이다. (2026-12-06)
-// 1쪽: 인적사항, About me(주요 성과), Skills, 학력. 2쪽부터: 경력 기술(직책 요약 + 주요 프로젝트 6개 + 그 외 프로젝트), 프로젝트 요약.
+// 1쪽: 인적사항, About me(주요 성과), Skills. 2쪽부터: Worklist(직책 요약), 경력 기술(주요 프로젝트 6개 + 그 외 프로젝트), 프로젝트 요약, 학력.
 // 프로젝트 상세(s03-projects)는 portfolio.js(포트폴리오 페이지)에 있다.
 // pnpm preview로 실행하면 public/data/ko/main.js 대신 이 파일이 사용된다.
 // 형식 규칙은 public/data/ko/main.js의 주석과 같다.
@@ -28,7 +28,7 @@ export const mainPage = {
       text: [
         "**저는…**\n동물병원 의료 차트(EMR) 기반 스타트업, 벳칭에서 2년 6개월을 근무한 홍웅기입니다.\nQA가 없던 40인 미만 스타트업에서 QA 0 to 1 프로세스 확립을 완료했습니다.\nLead 임명 후 1년 동안 2인 팀을 구성, 팀과 개인이 필요한 자동화 프로젝트 및 Agent의 구축 경험이 있습니다.",
         "**주요 성과**\n- 입사 초기 VOC, 이슈, 테스트 범주 대비 72%로 측정된 품질 지표를 사내 협업을 통해 92%로 향상시켰습니다.\n- 개발 6개월이 소요된 스레드(타임라인) 프로젝트에서 릴리즈 전 이슈 탐지율 98%(131건 중 129건)를 달성했습니다.\n- 경쟁사 제품 마이그레이션 데이터 대상으로 무결성 수치를 최초 67%로 정의, 협업하여 82%까지 향상시켰습니다.",
-        "**업무 개요**\n- 의료 전문직 B2B 대상 EMR, CRM, ERP 솔루션에서 전체 제품에 대한 품질을 총괄했습니다.\n- Shift-left 기반의 QA 업무를 구축, Agile 방식의 프로젝트에서 PR을 묶은 Iteration 단위로 QA를 진행했습니다.\n- 복약 지도 및 마약류 관리와 같이 환자 생명 관련 및 User의 법적 리스크가 있을 기능의 품질 보증 경험이 있습니다.\n- 극단적 시한의 프로젝트에서 비즈니스 리스크 및 기능별 Known Issue 허용 범위 정의를 내리며 릴리즈한 적이 있습니다.\n- 자율적인 업무에서 자동화 프로세스 빌드업을 위한 인프라 업무(TestID 부여 등)를 진행해보았습니다.\n- Agent 도입 시 LLM이 참조할 업무 맥락의 기록에 비중을 두고, 문서 품질 고도화를 위한 사이드 프로젝트를 진행했습니다.",
+        "**업무 개요**\n- 의료 전문직 B2B 대상 EMR, CRM, ERP 솔루션에서 전체 제품에 대한 품질을 총괄했습니다.\n- Shift-Left 기반의 QA 업무를 구축, Agile 방식의 프로젝트에서 PR을 묶은 Iteration 단위로 QA를 진행했습니다.\n- 복약 지도 및 마약류 관리와 같이 환자 생명 관련 및 User의 법적 리스크가 있는 기능의 품질 보증 경험이 있습니다.\n- 극단적 시한의 프로젝트에서 비즈니스 리스크 및 기능별 Known Issue 허용 범위 정의를 내리며 릴리즈한 적이 있습니다.\n- 자율적인 업무에서 자동화 프로세스 빌드업을 위한 인프라 업무(testId 부여 등)를 진행해보았습니다.\n- Agent 도입 시 LLM이 참조할 업무 맥락의 기록에 비중을 두고, 문서 품질 고도화를 위한 사이드 프로젝트를 진행했습니다.",
       ],
     },
   },
@@ -41,10 +41,10 @@ export const mainPage = {
       interests: {
         heading: "실행 분야",
         groups: [
-          { label: "Skill", text: "Playwright, Appium" },
-          { label: "Tooling", text: "Jenkins, Docker, Github, Linear, Datagrip, Hermes Agent" },
-          { label: "Environment", text: "AWS EC2, Github Projects, Slack, Notion, Google Workspace, PostgreSQL" },
-          { label: "Products language", text: "Typescript, Dart (Flutter)" },
+          { label: "Test Automation", text: "Playwright, Appium" },
+          { label: "Tooling", text: "Jenkins, Docker, GitHub, Linear, Datagrip, Prisma, Claude Code, Hermes Agent" },
+          { label: "Environment", text: "AWS EC2, GitHub Projects, Slack, Notion, Google Workspace, PostgreSQL" },
+          { label: "Language", text: "TypeScript, Dart (Flutter)" },
         ],
       },
       // Worklist 제목은 카드(경력 목록) 위에 나온다. 목차 "Worklist"의 대상이고 인쇄에서 새 쪽의 시작이다.
@@ -82,7 +82,7 @@ export const mainPage = {
                     "제품 품질 지표 정의 및 계측 문서 C레벨 보고",
                     "비즈니스 리스크 기반 기획 검수, 제품별 테스트 케이스 & 시나리오 작성",
                     "App/Web 제품 릴리즈 책임, 제품 본부 입사자 대상 제품 OJT 책임",
-                    "거래처 및 대학 병원 대상 경쟁 제품 마이그레이션 데이터(CSV) 무결성 검증 책임 (67% → 82%)",
+                    "거래처 및 대학 병원 대상 경쟁 제품 마이그레이션 데이터(CSV) 무결성 검증 책임",
                   ],
                 },
               ],
@@ -114,11 +114,11 @@ export const mainPage = {
                     },
                     {
                       text: "타임라인 내 CRUD 동작에 따른 제품 전체 회귀 테스트",
-                      sub: ["Event Listener 코드의 전체 리스트업 이후 약 820개 Test Row 동작 대상 회귀 테스트 진행"],
+                      sub: ["Event Listener 코드의 전체 리스트업 이후 약 820개 테스트 항목 대상 회귀 테스트 진행"],
                     },
                     {
                       text: "◆ 결과",
-                      sub: ["⇒ **릴리즈 전 129개 이슈 탐지 및 Fix**, 릴리즈 후 이슈 2건 - **이슈 탐지율 98%**", "⇒ 업무 성과에 따른 6일 포상 휴가 수상"],
+                      sub: ["⇒ **릴리즈 전 129개 이슈 탐지 및 Fix**, 릴리즈 후 이슈 2건 - **이슈 탐지율 98%**", "⇒ 업무 성과에 따른 포상 휴가 6일"],
                     },
                   ],
                 },
@@ -160,7 +160,7 @@ export const mainPage = {
                     },
                     {
                       text: "◆ 결과",
-                      sub: ["⇒ 약 240 TestCase 작성, **릴리즈 전** 51개의 버그성 이슈 탐지"],
+                      sub: ["⇒ 약 240개 테스트 케이스 작성, **릴리즈 전** 51개의 버그성 이슈 탐지"],
                     },
                   ],
                 },
@@ -175,7 +175,7 @@ export const mainPage = {
                   items: [
                     {
                       text: "환자 처방 조제에 필요한 방정식 산술 및 CRUD 관련 기능 자동화 코드 작성",
-                      sub: ["DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "AWS EC2 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma & PostgreSQL로 공유"],
+                      sub: ["DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "산술식 정합성 검증용 Fixture 12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "AWS EC2 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma & PostgreSQL로 공유"],
                     },
                     {
                       text: "◆ 결과",
@@ -190,15 +190,15 @@ export const mainPage = {
               period: "2024.11 - 2024.12\nQA Manager",
               groups: [
                 {
-                  label: "Jenkins - Github Webhook 기반 Slack Bot 연동 이슈 리포팅",
+                  label: "Jenkins - GitHub Webhook 기반 Slack Bot 연동 이슈 리포팅",
                   items: [
                     {
-                      text: "사내 Github 도구 일원화 요청 - Github Project의 BTS 채택",
+                      text: "사내 GitHub 도구 일원화 요청 - GitHub Project의 BTS 채택",
                       sub: ["Google 스프레드 시트 기반 이슈 리포트 도구의 개발 본부 내 사용 어려움 확인", "BTS상 이슈를 기능별로 엮어 수요일마다 Jenkins 파이프라인으로 Slack 채널 공유"],
                     },
                     {
-                      text: "Github Webhook 연동",
-                      sub: ["Github Issue의 Json 문서화, 사업부 포함 전사 대상 Slack Bot 정보 공유 파이프라인 구현", "PR Reviewer의 QA 등록 시 QA 측 업무 요청 알림, 중복 알림 추적 처리"],
+                      text: "GitHub Webhook 연동",
+                      sub: ["GitHub Issue의 Json 문서화, 사업부 포함 전사 대상 Slack Bot 정보 공유 파이프라인 구현", "PR Reviewer의 QA 등록 시 QA 측 업무 요청 알림, 중복 알림 추적 처리"],
                     },
                     {
                       text: "◆ 결과",
@@ -217,11 +217,11 @@ export const mainPage = {
                   items: [
                     {
                       text: "Naver 예약 & LG AICC 외부 스케줄 등록 프로세스 구축 협업 중 자사 품질 책임",
-                      sub: ["약 320 TestCase 작성, 스케줄링 호환을 위한 자사 제품 전체 E2E UI/UX 테스트 진행"],
+                      sub: ["약 320개 테스트 케이스 작성, 스케줄링 호환을 위한 자사 제품 전체 E2E UI/UX 테스트 진행"],
                     },
                     {
                       text: "보호자 FollowUp - 진료 후 스케줄러 내 환자 가예약 서비스",
-                      sub: ["디자인, TestCase 부재 상황에서 개발자 및 QA 2인이 페어로 개발 & 테스트 진행", "스케줄링 테이블 경계값 분석, DB 내 마이그레이션된 Date 경계값 오차 범위 리포트"],
+                      sub: ["디자인, 테스트 케이스 부재 상황에서 개발자 및 QA 2인이 페어로 개발 & 테스트 진행", "스케줄링 테이블 경계값 분석, DB 내 마이그레이션된 Date 경계값 오차 범위 리포트"],
                     },
                     {
                       text: "◆ 결과",
@@ -260,27 +260,26 @@ export const mainPage = {
         },
       ],
     },
-    {
-      id: "s07-education",
-      type: "education",
-      heading: "학력",
-      // 경력 섹션의 Skills 아래, 경력 기술 제목 바로 위에 놓인다. 목차의 인적사항 구간에 속한다. (사용자 요청)
-      placeBefore: "s02-career-worklist-heading",
-      cards: [
-        { no: 1, title: "강원대학교 컴퓨터공학과", body: "2014.03 - 2020.08 | 학사 졸업" },
-      ],
-    },
     // 프로젝트 요약. 경력 기술 아래에 이어서 나온다. 상세는 포트폴리오 페이지(portfolio.js)에 있다. 머리말에는 포트폴리오 링크를 두지 않고, 이 섹션 끝의 안내 줄로만 언급한다. (사용자 요청)
     {
       id: "s05-etc",
       type: "etc",
       heading: "프로젝트",
       items: [
-        { text: "**Test-Architect** (Alpha 26/12)", sub: ["테스트가 없는 웹 제품에 AI 에이전트(Claude Code)가 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문 - Appium 기반 Dart Spec 생성 구현 예정"] },
+        { text: "**Test-Architect** (2026.12 Alpha)", sub: ["테스트가 없는 웹 제품에 AI 에이전트(Claude Code)가 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문 - Appium 기반 Dart Spec 생성 구현 예정"] },
         { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현 (MIT 라이센스 준수)", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL 환경 Fixture 활용"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & QA 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
         "※ 구성도, 저장소 및 배포 링크, 회고(KPT)는 포트폴리오 문서에 정리했습니다.",
+      ],
+    },
+    {
+      id: "s07-education",
+      type: "education",
+      heading: "학력",
+      // 문서 맨 끝, 프로젝트 요약 아래에 놓인다. (사용자 요청)
+      cards: [
+        { no: 1, title: "강원대학교 컴퓨터공학과", body: "2014.03 - 2020.08 | 학사 졸업" },
       ],
     },
     // 자기소개 섹션은 잠시 숨김. (사용자 요청 2026-11-26) 다시 쓰려면 아래 주석과 목차(toc)의 자기소개 줄 주석을 푼다.
