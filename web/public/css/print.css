@@ -172,3 +172,8 @@ html {
 .site-header-compact {
   display: none;
 }
+
+/* 경력 묶음의 소제목(예: 프로젝트 이름)이 쪽 맨 아래에 홀로 남지 않게, 아래 목록과 같은 쪽에 붙인다. (사용자 요청) */
+.card-group-label {
+  break-after: avoid;
+}

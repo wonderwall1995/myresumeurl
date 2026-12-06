@@ -11,7 +11,8 @@ export const mainPage = {
   toc: [
     { label: "인적사항", target: "s00-header" },
     { label: "Worklist", target: "s02-career-worklist-heading" },
-    { label: "경력 기술", target: "s10-career-detail" },
+    // 경력 기술은 인쇄에서 새 쪽을 시작하지 않고 Worklist에 이어진다. (사용자 요청)
+    { label: "경력 기술", target: "s10-career-detail", printBreak: false },
     // { label: "자기소개", target: "s01-intro" }, // 자기소개 숨김 (2026-11-26)
   ],
   header: {

@@ -116,10 +116,12 @@ function printStartOf(target) {
 //   대상 요소가 섹션 안에 있으면(예: 경력 섹션 안의 이력 제목) 그 섹션은 자식 요소 단위로 나눠서 정한다.
 // 쪽 규칙은 CSSOM(CSSStyleSheet, adoptedStyleSheets)으로 넣는다. <style> 요소와 style 속성을 쓰지 않는다. (CSP 규칙)
 // 이 기능을 지원하지 않는 환경(빌드의 미리 그리기, 오래된 브라우저)에서는 아무것도 하지 않는다. 그때는 이름이 찍히지 않을 뿐이다.
+// printBreak: false인 목차 항목은 구간을 만들지 않는다. 쪽 이름이 바뀌는 곳에서도 브라우저가 쪽을 나누기 때문이다. 그 내용은 앞 구간의 이름을 따른다.
 function markPrintPageNames(app, tocItems) {
   if (typeof CSSStyleSheet === "undefined" || !("adoptedStyleSheets" in document)) return;
   const byId = new Map([...app.querySelectorAll("[id]")].map((node) => [node.id, node]));
   const segments = (tocItems ?? [])
+    .filter((item) => item?.printBreak !== false)
     .map((item) => ({ label: item?.label, target: byId.get(item?.target) }))
     .filter((segment) => segment.label && segment.target)
     .map((segment) => ({ ...segment, target: printStartOf(segment.target) }))
@@ -165,9 +167,12 @@ function markPrintPageNames(app, tocItems) {
 // 목차 항목의 대상 요소마다 인쇄에서 새 쪽을 시작하도록 표시한다. (print.css의 .print-page-start)
 // 목차의 구간(영역)이 종이에서 따로 인쇄되게 하기 위해서이다. 구간 안의 다른 섹션은 같은 쪽에 이어진다.
 // 문서에 없는 id는 건너뛴다. 목차가 없으면 아무것도 표시하지 않는다.
+// 목차 항목에 printBreak: false를 쓰면 그 항목은 인쇄에서 새 쪽을 시작하지 않는다. 앞 내용에 이어서 인쇄된다. (화면의 목차는 그대로)
+// 예: { label: "경력 기술", target: "s10-career-detail", printBreak: false } 쪽을 나누고 싶으면 내용 안에 "끊기"(===)를 넣는다.
 function markPrintPageStarts(app, tocItems) {
   const byId = new Map([...app.querySelectorAll("[id]")].map((node) => [node.id, node]));
   for (const item of tocItems ?? []) {
+    if (item?.printBreak === false) continue;
     const target = byId.get(item?.target);
     if (target) printStartOf(target).classList.add("print-page-start");
   }
