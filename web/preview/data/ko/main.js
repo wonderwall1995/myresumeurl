@@ -7,7 +7,7 @@ export const mainPage = {
   // 목차. 왼쪽 메뉴(좁은 화면에서는 위쪽 줄). target은 머리말(s00-header) 또는 섹션의 id이다. 문서에 없는 id는 그려지지 않는다.
   // 사이드바 아래쪽에 나오는 이름. 연락처는 header.contact를 그대로 쓴다.
   // 사이드바: 이름, 목차 아래의 문서 이동 링크(루트 기준 상대 경로). current는 지금 페이지이다.
-  sidebar: { name: "홍웅기", links: [{ label: "이력서 페이지", url: "/main", current: true }, { label: "포트폴리오 페이지", url: "/portfolio" }] },
+  sidebar: { name: "홍웅기", links: [{ label: "이력서", url: "/main", current: true }, { label: "포트폴리오", url: "/portfolio" }] },
   toc: [
     { label: "인적사항", target: "s00-header" },
     { label: "Worklist", target: "s02-career-worklist-heading" },
