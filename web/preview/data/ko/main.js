@@ -269,7 +269,7 @@ export const mainPage = {
       type: "etc",
       heading: "프로젝트",
       items: [
-        { text: "**Test-Architect** (2026.12 Alpha)", sub: ["테스트가 없는 웹 제품에 AI 에이전트(Claude Code)가 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문 - Appium 기반 Dart Spec 생성 구현 예정"] },
+        { text: "**Test-Architect** (2026.12 Alpha)", sub: ["테스트가 없는 웹 제품에 AI 에이전트(Claude Code, Codex)가 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문 - Appium 기반 Dart Spec 생성 구현 예정"] },
         { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현 (MIT 라이센스 준수)", "Playwright UI/UX & API 혼합 테스트 코드, Appium + WebdriverIO, Prisma & PostgreSQL 환경 Fixture 활용"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & QA 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
