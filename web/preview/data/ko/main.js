@@ -65,6 +65,7 @@ export const mainPage = {
                   label: "담당 업무",
                   items: [
                     "2인 QA 팀 운영 및 일일 스크럼 운영",
+                    "QA 채용 계획 수립, 채용 과제 준비 및 인성, 직무 면접 참여",
                     "사내 타운홀 미팅 QA 자료 발표 및 부서 KPI OKR 제시",
                     "팀 내 사이드 프로젝트 요구 명세 계획 및 정의",
                   ],
@@ -92,6 +93,7 @@ export const mainPage = {
       ],
     },
     // 경력 기술. Worklist(s02-career) 아래에 나온다. 주요 프로젝트 6행(최신순)과 그 외 프로젝트 1행이다. (사용자 요청)
+    // AI 레코드를 독립 행으로 올리고, Jenkins Slack Bot 행은 그 외 QA 프로젝트의 한 줄로 내렸다. (사용자 요청)
     // 주요 프로젝트는 한 일과 결과(◆ 결과, ⇒)로 줄였다. 원문은 git 기록(커밋 2dc11ed의 web/preview/data/ko/career.js)에 있다.
     {
       id: "s10-career-detail",
@@ -101,6 +103,25 @@ export const mainPage = {
         {
           no: 1,
           roles: [
+            {
+              role: "제품 프로젝트",
+              period: "2026.06 - 2026.07\nQA Lead",
+              groups: [
+                {
+                  label: "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트",
+                  items: [
+                    {
+                      text: "진료실 내 발화 음성 녹음 품질 검증",
+                      sub: ["3인 이상 발화 상황 중 STT 식별상 녹음 품질, 인물 구분 여부 확인", "발화자 거리, 마이크 볼륨별 거리감 테스트, 마이크 증폭 여부 및 볼륨 수치상 사용감 품질 보증"],
+                    },
+                    {
+                      text: "LLM 요약 내 필터링 프롬프트 검증",
+                      sub: ["맥락 외 발언 및 진료 외 내용의 차트 수록 중 필터링 프롬프트 정상 작동 여부 확인"],
+                    },
+                  ],
+                },
+              ],
+            },
             {
               role: "제품 프로젝트",
               period: "2026.03 - 2026.05\nQA Lead",
@@ -186,29 +207,6 @@ export const mainPage = {
               ],
             },
             {
-              role: "QA 프로젝트",
-              period: "2024.11 - 2024.12\nQA Manager",
-              groups: [
-                {
-                  label: "Jenkins - GitHub Webhook 기반 Slack Bot 연동 이슈 리포팅",
-                  items: [
-                    {
-                      text: "사내 GitHub 도구 일원화 요청 - GitHub Project의 BTS 채택",
-                      sub: ["Google 스프레드 시트 기반 이슈 리포트 도구의 개발 본부 내 사용 어려움 확인", "BTS상 이슈를 기능별로 엮어 수요일마다 Jenkins 파이프라인으로 Slack 채널 공유"],
-                    },
-                    {
-                      text: "GitHub Webhook 연동",
-                      sub: ["GitHub Issue의 Json 문서화, 사업부 포함 전사 대상 Slack Bot 정보 공유 파이프라인 구현", "PR Reviewer의 QA 등록 시 QA 측 업무 요청 알림, 중복 알림 추적 처리"],
-                    },
-                    {
-                      text: "◆ 결과",
-                      sub: ["⇒ **입사 전 존재하던 17건 Major 이슈 감소**"],
-                    },
-                  ],
-                },
-              ],
-            },
-            {
               role: "제품 프로젝트",
               period: "2024.03 - 2024.10\nQA Manager",
               groups: [
@@ -240,7 +238,6 @@ export const mainPage = {
                 {
                   label: "제품 프로젝트",
                   items: [
-                    "AI 레코드 - 진료 발화 STT 기록 & 차트 내 LLM 요약 기입 프로젝트 (녹음 품질, 요약 필터링 검증)",
                     "통원 입원 의무 차트, CRM, 리셉션 수납 및 결제, 약물 재고(ERP), NIMS 연동 마약류 프로세스 검증",
                     "서드파티 영상 및 검진 장비 연동, 대형 병원 분점 그룹화, Mobile 펜 차트, 세무 회계 통계 산출 검증",
                   ],
@@ -252,6 +249,7 @@ export const mainPage = {
                     "DBViewer Tagger (LLM 맥락 문서 작성), TestGate (PR Diff 기반 테스트 결과 평가) 기획",
                     "EC2 라우팅 기반 Test Checklist 생성 자동화 서비스 기획 및 배포",
                     "TypeScript UI/UX 코드 내 data-testid 색인 작업, AST 자동화 코드 기반 testId 색인 서비스 배포",
+                    "Jenkins - GitHub Webhook 기반 Slack Bot 이슈 리포팅, GitHub Project BTS 채택 및 전사 공유 파이프라인 구현",
                   ],
                 },
               ],
@@ -270,7 +268,7 @@ export const mainPage = {
         { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현 (MIT 라이센스 준수)", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL 환경 Fixture 활용"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & QA 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
-        "※ 구성도, 저장소 및 배포 링크, 회고(KPT)는 포트폴리오 문서에 정리했습니다.",
+        "※ **구성도, 저장소 및 배포 링크, 회고(KPT)는 포트폴리오 문서에 정리했습니다.**",
       ],
     },
     {
