@@ -279,7 +279,6 @@ export const mainPage = {
         { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현 (MIT 라이센스 준수)", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL 환경 Fixture 활용"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & QA 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
-        { text: "**GitHub App**", sub: ["GitHub 이벤트를 Hermes Agent와 개별 프로젝트에 전달, PR 코멘트 명령어(/qa) 감지 및 결과 게시"] },
       ],
     },
     // 자기소개 섹션은 잠시 숨김. (사용자 요청 2026-11-26) 다시 쓰려면 아래 주석과 목차(toc)의 자기소개 줄 주석을 푼다.

@@ -104,51 +104,6 @@ export const portfolioPage = {
           ],
         },
         {
-          no: 2,
-          title: "GitHub App",
-          summary: "GitHub 이벤트를 Hermes Agent와 개별 프로젝트에 전달하는 통로\nPR 코멘트 명령어(/qa) 감지 및 결과 게시",
-          blocks: [
-            {
-              type: "image",
-              src: "/images/project-2-hd-1.png",
-              alt: "GitHub 웹훅이 Cloudflare Worker와 노트북 Node 서버를 거쳐 Hermes로 전달되는 GitHub App 구조도",
-            },
-            {
-              type: "head",
-              title: "GitHub App",
-              links: [
-                {
-                  label: "GitHub Repo",
-                  url: "https://github.com/wonderwall1995/github-app",
-                },
-              ],
-            },
-            {
-              type: "text",
-              rows: [
-                {
-                  head: "문제 프레임",
-                  body: [
-                    "재직 중이던 회사에선 대부분의 자동화 서비스를 GitHub 또는 Slack으로 집중시켰습니다.\nJenkins를 Hermes Agent 휘하의 자동화 파이프라인으로 사용하기도 했었으며,\n그러한 프로젝트들이 퇴사 후 회사의 재산이 됨에 따라 일종의 프로젝트 유기성을 위한 보드, 메시지 창구 혹은 그것을 날라다 주는 우편함 같은 개념으로 GitHub App 프로젝트가 하나 필요했습니다.\n**Github 측 이벤트 및 정보를 개별 프로젝트에 전달하는 역할의 소형 프로젝트입니다.**",
-                  ],
-                },
-                {
-                  head: "설계",
-                  body: [
-                    "/qa 혹은 /qa free: 이와 같은 명령어를 Pull Request 측에서의 코멘트로 감지합니다.\n그에 따라 /qa의 경우엔 테스트 커버리지를 충족시킬 생성 문서를 출력하는 **'창구'**\n/qa free: 는 Hermes 내부 하위 에이전트인 Claude Code와 대화를 할 수 있는 기능을 가집니다.\n**주로 GitHub Webhook을 받기 위한,** 그리고 **여타 프로젝트 구현에 따른 작동을 위한** 프로젝트입니다.",
-                  ],
-                },
-                {
-                  head: "기타",
-                  body: [
-                    "**현 프로젝트 기능은 Slack Bot, Linear, Notion으로도 연계**가 가능합니다.\n그러한 제품군이 공개적으로 쓰기에는 적절치는 않아 GitHub App을 단독 사용한 상태입니다.",
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
           no: 3,
           title: "헤르메스 - 테스트 게이트",
           summary: "Hermes Agent - Claude Code 연동,\n테스트 문서 생성 자동화 & 테스트 문서 평가 자동화",
@@ -193,9 +148,9 @@ export const portfolioPage = {
                 {
                   head: "설계",
                   body: [
-                    "- ced-taker는…\n후에 소개될 **프로젝트④**에서 User 개인이 작성한 **Context Enrichment Docs(이하 CED)**를\nHermes - Obsidian Vault 측에 구축하고, 이것을 분석 전 **'참조 문서'**로 제공합니다.\n재직 중 Legacy가 된 Test Checklist 생성 자동화는 '테스트의 경중을 모른다.', '맥락을 모른다.'\n두 개의 큰 이슈가 있었고,\n**큰 프로젝트에서 자동 생성된 문서는 신뢰가 불가능한 단순 참조 문서였습니다.**\nced taker로 **이런 이슈를 해결**합니다.\nTest에 필요한 맥락 문서를 LLM에게 줄 수 있는 캐시 저장, 전송 역할로 설계되었습니다.",
+                    "- ced-taker는…\n후에 소개될 **프로젝트③**에서 User 개인이 작성한 **Context Enrichment Docs(이하 CED)**를\nHermes - Obsidian Vault 측에 구축하고, 이것을 분석 전 **'참조 문서'**로 제공합니다.\n재직 중 Legacy가 된 Test Checklist 생성 자동화는 '테스트의 경중을 모른다.', '맥락을 모른다.'\n두 개의 큰 이슈가 있었고,\n**큰 프로젝트에서 자동 생성된 문서는 신뢰가 불가능한 단순 참조 문서였습니다.**\nced taker로 **이런 이슈를 해결**합니다.\nTest에 필요한 맥락 문서를 LLM에게 줄 수 있는 캐시 저장, 전송 역할로 설계되었습니다.",
                     "- controller는…\nHermes 내부의 **프로젝트들이 서로를 몰라야 한다는 의도로 만들어진 중간 허브(hub)**입니다.\n에이전트 내부의 프로젝트들을 잇고, **프로젝트가 서로 독립성을 갖게끔 만드는 의도**입니다.\n향후 API 테스트 코드를 자동으로 생성하게끔 맡겨 본다든가 하는 구상이 있습니다.\nced-taker와 test-gate가 다른 프로젝트에서 인용될 수 있게\n미리 만들어둔 중간 다리 프로젝트입니다.",
-                    "- test-gate는…\ngithub-app이 가져온 Diff를 분석합니다. Claude Code를 호출하는 기능이 있습니다.\nGitHub의 Pull Request 측 코멘트를 기억하고, 작성하고, 수정하는 역할을 겸하고 있습니다.\n테스트에 대한 보고서 / 테스트 커버리지 충족 여부에 대한 조언,\n그와 같은 내용을 HTML로도 제공하고 있습니다.",
+                    "- test-gate는…\nGitHub 웹훅으로 받은 Diff를 분석합니다. Claude Code를 호출하는 기능이 있습니다.\nGitHub의 Pull Request 측 코멘트를 기억하고, 작성하고, 수정하는 역할을 겸하고 있습니다.\n테스트에 대한 보고서 / 테스트 커버리지 충족 여부에 대한 조언,\n그와 같은 내용을 HTML로도 제공하고 있습니다.",
                   ],
                 },
                 {
