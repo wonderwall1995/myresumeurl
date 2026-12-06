@@ -23,9 +23,27 @@ function countFiles(dir) {
   );
 }
 
-// dist/main.html의 #app에 내용을 미리 그린다. 반환: 그려 넣은 글자 수(문자 수가 아니라 요소 수).
+// 미리 그리는 페이지 목록. html 파일, 데이터 파일, 데이터 이름이다. 데이터 파일이 없는 페이지는 건너뛴다.
+export const PAGES = [
+  { html: "main.html", data: "data/ko/main.js", name: "mainPage" },
+  { html: "career.html", data: "data/ko/career.js", name: "careerPage" },
+  { html: "portfolio.html", data: "data/ko/portfolio.js", name: "portfolioPage" },
+];
+
+// dist의 페이지마다 #app에 내용을 미리 그린다. 반환: main.html에 그려 넣은 요소 수.
 async function prerender() {
-  const htmlPath = join(distDir, "main.html");
+  let mainCount = 0;
+  for (const page of PAGES) {
+    if (!existsSync(join(distDir, page.html)) || !existsSync(join(distDir, page.data))) continue;
+    const count = await prerenderPage(page);
+    if (page.html === "main.html") mainCount = count;
+  }
+  return mainCount;
+}
+
+// 페이지 하나의 #app에 내용을 미리 그린다. 반환: 그려 넣은 요소 수(문자 수가 아님).
+async function prerenderPage(page) {
+  const htmlPath = join(distDir, page.html);
   const { document, window } = parseHTML(readFileSync(htmlPath, "utf8"));
   // 그리기 코드는 전역 document를 쓴다. 그리는 동안만 가상 DOM을 전역에 둔다.
   globalThis.document = document;
@@ -34,9 +52,9 @@ async function prerender() {
     const stamp = Date.now();
     const load = (path) => import(`${pathToFileURL(join(distDir, path)).href}?t=${stamp}`);
     const { renderPage } = await load("js/common/render-page.js");
-    const { mainPage } = await load("data/ko/main.js");
+    const data = (await load(page.data))[page.name];
     const app = document.getElementById("app");
-    renderPage(app, mainPage);
+    renderPage(app, data);
     writeFileSync(htmlPath, document.toString());
     return app.querySelectorAll("*").length;
   } finally {

@@ -46,15 +46,32 @@ export function createContactItem(text, id, editPath, withItem = true) {
 // 데이터: 글자 배열 (예: ["sample@example.com", "010-0000-0000"]). 한 줄씩 나열된다.
 // 이메일과 웹 주소는 하이퍼링크가 된다. 그 밖의 글자는 그대로 나온다.
 // 내용이 없으면 만들지 않는다. 이름표는 <머리말>-body, 줄은 <머리말>-body-list-i<번호>, 링크는 줄 이름표 뒤에 -link이다.
-function createContactBody(contact, id, resumeLink) {
+function createContactBody(contact, id, resumeLink, docLinks) {
   const list = Array.isArray(contact) && contact.length > 0
     ? el("ul", { className: "contact-list", attrs: testAttr(partId(id, "body-list")) },
         contact.map((text, index) => createContactItem(text, itemId(partId(id, "body-list"), index), itemPath("header.contact", index))))
     : null;
   const resume = createResumeLink(resumeLink, id);
-  if (!list && !resume) return null;
-  // 이력서 링크가 연락처 목록 위(맨 위)에 온다. (사용자 요청)
-  return el("div", { className: "header-body", attrs: testAttr(partId(id, "body")) }, [resume, list].filter(Boolean));
+  const docs = createDocLinks(docLinks, id);
+  if (!list && !resume && !docs) return null;
+  // 이력서 링크가 연락처 목록 위(맨 위)에 온다. (사용자 요청) 문서 링크 줄은 그 바로 아래에 온다.
+  return el("div", { className: "header-body", attrs: testAttr(partId(id, "body")) }, [resume, docs, list].filter(Boolean));
+}
+
+// 문서 링크 줄(header.docLinks). 이력서, 경력 기술서, 포트폴리오 페이지를 서로 잇는다.
+// 데이터: [{ label: "경력 기술서", url: "https://..." }]. 글자가 링크이고 주소는 보이지 않는다. 링크 사이에는 " | "가 나온다.
+// PDF에서도 눌러 열 수 있도록 주소는 전체 주소(https)로 쓴다. 편집 모드에서는 고치지 않는다. (데이터 파일에서 고친다.)
+// 이름표: <머리말>-doc-links, 링크 <머리말>-doc-links-i<번호>
+function createDocLinks(links, id) {
+  const valid = (Array.isArray(links) ? links : []).filter((link) => link?.label && /^https?:\/\//.test(String(link.url ?? "")));
+  if (valid.length === 0) return null;
+  const listId = partId(id, "doc-links");
+  const nodes = [];
+  valid.forEach((link, index) => {
+    if (index > 0) nodes.push(document.createTextNode(" | "));
+    nodes.push(el("a", { text: String(link.label), attrs: { href: String(link.url), target: "_blank", ...testAttr(itemId(listId, index)) } }));
+  });
+  return el("p", { className: "doc-links", attrs: testAttr(listId) }, nodes);
 }
 
 // 웹 이력서 링크(header.resumeLink). 사진 오른쪽 칸의 맨 위, 연락처 목록(이메일) 위에 한 줄로 나온다.
@@ -111,7 +128,7 @@ export function renderHeader(root, data, id) {
 
   const row = el("div", { className: "header-row", attrs: testAttr(partId(id, "row")) }, [
     createPhotoSlot(data.photo, id),
-    createContactBody(data.contact, id, data.resumeLink),
+    createContactBody(data.contact, id, data.resumeLink, data.docLinks),
   ].filter(Boolean));
 
   root.append(el("h1", { text: data.name, attrs: testAttr(partId(id, "name")), edit: "header.name" }), row);
