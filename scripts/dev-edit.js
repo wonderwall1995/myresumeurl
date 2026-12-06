@@ -139,7 +139,8 @@
   async function post(url, body) {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Dev-Token": token },
+      // X-Dev-Page: 지금 페이지 주소. 서버가 이것으로 저장할 데이터 파일(main.js, portfolio.js)을 고른다.
+      headers: { "Content-Type": "application/json", "X-Dev-Token": token, "X-Dev-Page": location.pathname },
       body: JSON.stringify(body),
     });
     const result = await response.json().catch(() => ({ ok: false, error: "응답을 읽지 못함" }));
@@ -152,7 +153,7 @@
 
   // ---------- 사진 올리기 ----------
   // 프로젝트 타일(li.gallery-item)을 선택하고 "사진" 버튼을 누르면 사진 파일을 고른다.
-  // 브라우저에서 가로 1200px 이하의 webp로 줄인 뒤 서버(POST /__dev/edit/image)에 보낸다. 서버가 파일을 저장하고 main.js의 image.src를 바꾼다.
+  // 브라우저에서 가로 1200px 이하의 webp로 줄인 뒤 서버(POST /__dev/edit/image)에 보낸다. 서버가 파일을 저장하고 지금 페이지의 데이터 파일(main.js, portfolio.js)에서 image.src를 바꾼다.
   // 사진을 줄이는 이유: 큰 원본을 작게 보여 주면 윤곽에 계단이 생기고 파일도 무겁다.
   const IMAGE_MAX_WIDTH = 1200;
   const IMAGE_QUALITY = 0.85;
@@ -184,7 +185,7 @@
       const blob = await toWebp(file);
       const response = await fetch(`/__dev/edit/image?path=${encodeURIComponent(path)}&mode=${mode}`, {
         method: "POST",
-        headers: { "Content-Type": "image/webp", "X-Dev-Token": token },
+        headers: { "Content-Type": "image/webp", "X-Dev-Token": token, "X-Dev-Page": location.pathname },
         body: blob,
       });
       const result = await response.json().catch(() => ({ ok: false, error: "응답을 읽지 못함" }));
@@ -922,7 +923,7 @@
     watchDialogs();
     toggle.textContent = "편집 꺼짐";
     try {
-      const response = await fetch("/__dev/edit/token");
+      const response = await fetch("/__dev/edit/token", { headers: { "X-Dev-Page": location.pathname } });
       const info = await response.json();
       if (!response.ok || !info.ok) throw new Error("token");
       token = info.token;

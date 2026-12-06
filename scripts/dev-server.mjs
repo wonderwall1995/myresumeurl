@@ -33,7 +33,17 @@ const portIndex = args.indexOf("--port");
 const port = portIndex >= 0 ? Number(args[portIndex + 1]) : 4200;
 const useSample = args.includes("--sample");
 // 편집 모드가 저장하는 데이터 파일. 샘플 모드(pnpm preview)는 web/preview, 아니면 web/public의 파일이다.
-const editFile = join(useSample ? previewDir : publicDir, "data", "ko", "main.js");
+// 페이지마다 데이터 파일이 따로 있다. (이력서 main.js, 포트폴리오 portfolio.js) 저장 요청의 X-Dev-Page 머리(페이지 주소)로 고른다.
+// 목록에 없는 페이지는 거절한다. 그래서 요청이 고를 수 있는 파일은 이 목록뿐이다.
+const dataDir = join(useSample ? previewDir : publicDir, "data", "ko");
+const EDIT_FILES = { main: join(dataDir, "main.js"), portfolio: join(dataDir, "portfolio.js") };
+function editFileOf(request) {
+  const page = String(request.headers["x-dev-page"] ?? "/");
+  const name = page === "/" ? "main" : /^\/([a-z]+)(?:\.html)?$/.exec(page)?.[1] ?? "";
+  if (!Object.hasOwn(EDIT_FILES, name)) throw new Error(`편집할 수 없는 페이지: ${page}`);
+  return EDIT_FILES[name];
+}
+const shortName = (file) => relative(root, file).replaceAll("\\", "/");
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -151,7 +161,7 @@ function send(response, status, headers, body) {
 // 2. Host가 localhost 또는 127.0.0.1이다. (다른 이름으로 접속한 요청을 거부해 DNS 재바인딩을 막는다.)
 // 3. 요청의 Origin이 이 서버의 주소와 같다. (다른 웹사이트가 보낸 요청을 거부한다.)
 // 4. 서버를 켤 때마다 새로 만드는 임시 암호(X-Dev-Token)가 같다. 암호는 같은 출처의 페이지만 받아 간다.
-// 5. 바꿀 수 있는 파일은 데이터 파일(main.js) 하나뿐이다. 경로는 요청이 정하지 않는다.
+// 5. 바꿀 수 있는 파일은 페이지 데이터 파일(main.js, portfolio.js)뿐이다. 요청은 페이지 이름만 알려 주고, 파일 경로는 서버의 목록(EDIT_FILES)이 정한다.
 //    예외로 사진 올리기(POST /__dev/edit/image)는 images 폴더에 webp 파일을 새로 만든다. 파일 이름은 서버가 정한다.
 //    (webp 표식 확인, 1.5MB 제한, 기존 파일을 덮어쓰지 않음)
 // 6. 작업은 set, insert, insertChild, move, delete만 허용한다. 번호나 이름표가 있는 항목(카드, 섹션)은 지우지 않는다. 요청 크기는 200KB까지이다.
@@ -176,15 +186,15 @@ function tokenMatches(request) {
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-// 저장할 때마다 { before, after }를 쌓는다. before는 저장 전 파일 내용, after는 저장 후 파일 내용이다.
+// 저장할 때마다 { file, before, after }를 쌓는다. file은 저장한 데이터 파일, before는 저장 전 내용, after는 저장 후 내용이다.
 const undoStack = [];
 const UNDO_MAX = 50;
 
 // 임시 파일에 쓴 뒤 바꿔 끼운다. 쓰다가 멈춰도 원본이 깨지지 않는다.
-function writeData(text) {
-  const temp = `${editFile}.edit-tmp`;
+function writeData(file, text) {
+  const temp = `${file}.edit-tmp`;
   writeFileSync(temp, text);
-  renameSync(temp, editFile);
+  renameSync(temp, file);
 }
 
 async function handleEdit(request, response) {
@@ -202,15 +212,16 @@ async function handleEdit(request, response) {
   if (tooLarge) return reply(413, { ok: false, error: "요청이 너무 큼" });
   try {
     const { ops } = JSON.parse(body);
-    const source = readFileSync(editFile, "utf8");
+    const file = editFileOf(request);
+    const source = readFileSync(file, "utf8");
     const { applyOps } = await loadEditCore();
     const result = applyOps(source, ops);
     if (result.source !== source) {
-      writeData(result.source);
-      undoStack.push({ before: source, after: result.source });
+      writeData(file, result.source);
+      undoStack.push({ file, before: source, after: result.source });
       if (undoStack.length > UNDO_MAX) undoStack.shift();
     }
-    log("편집", `${ops.length}건 저장 (${ops.map((op) => op.type).join(", ")}) -> ${relative(root, editFile).replaceAll("\\", "/")}`);
+    log("편집", `${ops.length}건 저장 (${ops.map((op) => op.type).join(", ")}) -> ${shortName(file)}`);
     return reply(200, { ok: true, results: result.results, undo: undoStack.length });
   } catch (error) {
     log("편집", `거절: ${error.message}`);
@@ -224,7 +235,7 @@ async function handleEdit(request, response) {
 // 파일을 images 폴더에 새 이름으로 저장하고, 데이터 파일을 고친다.
 // 데이터 수정이 거절되면 방금 만든 파일을 지운다. 이전 사진 파일은 지우지 않는다.
 const IMAGE_MAX = 1500000;
-const imagesDir = join(dirname(dirname(dirname(editFile))), "images");
+const imagesDir = join(dirname(dirname(dataDir)), "images");
 
 async function handleImage(request, response, url) {
   const chunks = [];
@@ -253,11 +264,12 @@ async function handleImage(request, response, url) {
     file = join(imagesDir, name);
     if (existsSync(file)) throw new Error("같은 이름의 파일이 이미 있음");
     writeFileSync(file, body);
-    const source = readFileSync(editFile, "utf8");
+    const dataFile = editFileOf(request);
+    const source = readFileSync(dataFile, "utf8");
     const result = applyOps(source, [{ type: mode === "add" ? "addImage" : "setImage", path: cardPath, src: `/images/${name}` }]);
     if (result.source !== source) {
-      writeData(result.source);
-      undoStack.push({ before: source, after: result.source });
+      writeData(dataFile, result.source);
+      undoStack.push({ file: dataFile, before: source, after: result.source });
       if (undoStack.length > UNDO_MAX) undoStack.shift();
     }
     log("편집", `사진 ${mode === "add" ? "추가" : "교체"} ${name} (${Math.round(body.length / 1024)}KB) -> ${cardPath}`);
@@ -275,12 +287,12 @@ function handleUndo(response) {
   if (!entry) return reply(400, { ok: false, error: "되돌릴 저장이 없음" });
   try {
     // 저장한 뒤에 IDE에서 파일을 고쳤다면 되돌리면서 그 수정을 지우게 된다. 그럴 때는 거절하고 기록을 비운다.
-    if (readFileSync(editFile, "utf8") !== entry.after) {
+    if (readFileSync(entry.file, "utf8") !== entry.after) {
       undoStack.length = 0;
       log("편집", "되돌리기 거절: 저장 이후 파일이 바뀜");
       return reply(409, { ok: false, error: "저장한 뒤에 파일이 바뀌어 되돌릴 수 없음 (IDE에서 고쳤을 수 있음)", undo: 0 });
     }
-    writeData(entry.before);
+    writeData(entry.file, entry.before);
     undoStack.pop();
     log("편집", `되돌리기 (남은 기록 ${undoStack.length}건)`);
     return reply(200, { ok: true, undo: undoStack.length });
@@ -304,7 +316,7 @@ async function handleEditRoute(path, request, response) {
   }
   if (path === "/__dev/edit/token" && request.method === "GET") {
     if (request.headers["sec-fetch-site"] !== "same-origin") return send(response, 403, jsonHeaders, JSON.stringify({ ok: false }));
-    return send(response, 200, jsonHeaders, JSON.stringify({ ok: true, token: editToken, undo: undoStack.length, file: relative(root, editFile).replaceAll("\\", "/") }));
+    return send(response, 200, jsonHeaders, JSON.stringify({ ok: true, token: editToken, undo: undoStack.length, file: (() => { try { return shortName(editFileOf(request)); } catch { return ""; } })() }));
   }
   if (path === "/__dev/edit/image" && request.method === "POST") {
     if (!isSameOrigin(request) || !tokenMatches(request) || request.headers["content-type"] !== "image/webp") {
@@ -430,7 +442,7 @@ setInterval(() => { for (const response of clients) response.write(": 연결 유
 // 이 컴퓨터에서만 접속할 수 있게 127.0.0.1에 묶는다. 같은 네트워크의 다른 컴퓨터는 접속하지 못한다.
 server.listen(port, "127.0.0.1", () => {
   log("서버", `http://localhost:${port}  (${useSample ? "샘플 내용 모드" : "실제 내용 모드"})`);
-  log("서버", `편집 모드 저장 대상: ${relative(root, editFile).replaceAll("\\", "/")}`);
+  log("서버", `편집 모드 저장 대상: ${Object.values(EDIT_FILES).map(shortName).join(", ")} (페이지에 따라)`);
   if (useSample) log("서버", "web/preview 폴더의 파일이 같은 경로의 web/public 파일을 대신한다.");
   log("서버", "파일을 저장하면 브라우저가 자동으로 갱신된다. 종료: Ctrl+C");
 });
