@@ -7,7 +7,7 @@ export const mainPage = {
   // 목차. 왼쪽 메뉴(좁은 화면에서는 위쪽 줄). target은 머리말(s00-header) 또는 섹션의 id이다. 문서에 없는 id는 그려지지 않는다.
   // 사이드바 아래쪽에 나오는 이름. 연락처는 header.contact를 그대로 쓴다.
   // 사이드바: 이름, 목차 아래의 문서 이동 링크(루트 기준 상대 경로). current는 지금 페이지이다.
-  sidebar: { name: "홍웅기", links: [{ label: "이력서", url: "/main", current: true }, { label: "포트폴리오", url: "/portfolio" }] },
+  sidebar: { name: "홍웅기", links: [{ label: "이력서 페이지", url: "/main", current: true }, { label: "포트폴리오 페이지", url: "/portfolio" }] },
   toc: [
     { label: "인적사항", target: "s00-header" },
     { label: "Worklist", target: "s02-career-worklist-heading" },
@@ -21,10 +21,6 @@ export const mainPage = {
     contact: ["ltwayne0@gmail.com", "010-5163-3024", "https://github.com/wonderwall1995", "www.linkedin.com/in/hwk5070252b6"],
     // 웹 이력서 링크. 사진 오른쪽 칸의 맨 위(이메일 위)에 한 줄로 나온다. 글자가 링크이고 주소는 보이지 않는다. (PDF로 제출할 때 웹 이력서를 열 수 있게)
     resumeLink: { label: "이력서 Web 링크", url: "https://resume-hwk.ltwayne0.workers.dev/main" },
-    // 문서 링크 줄. 웹 이력서 링크 아래에 나온다. 포트폴리오 페이지로 연결한다.
-    docLinks: [
-      { label: "포트폴리오", url: "https://resume-hwk.ltwayne0.workers.dev/portfolio" },
-    ],
     // About me. 사진과 연락처 줄 아래에 나오는 별도 영역. 단락은 문자열(줄바꿈은 \n)이다.
     about: {
       heading: "About me…",
@@ -273,13 +269,12 @@ export const mainPage = {
         { no: 1, title: "강원대학교 컴퓨터공학과", body: "2014.03 - 2020.08 | 학사 졸업" },
       ],
     },
-    // 프로젝트 요약. 경력 기술 아래에 이어서 나온다. 상세는 포트폴리오 페이지(portfolio.js)에 있다.
+    // 프로젝트 요약. 경력 기술 아래에 이어서 나온다. 상세는 포트폴리오 페이지(portfolio.js)에 있다. 본문에서는 포트폴리오를 언급하지 않는다. (사용자 요청)
     {
       id: "s05-etc",
       type: "etc",
       heading: "프로젝트",
       items: [
-        "※ 구성도, 저장소 및 배포 링크, 회고(KPT)는 포트폴리오 문서에 정리했습니다.",
         { text: "**Test-Architect** (Alpha 26/12)", sub: ["테스트가 없는 웹 제품에 AI 에이전트(Claude Code)가 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문 - Appium 기반 Dart Spec 생성 구현 예정"] },
         { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현 (MIT 라이센스 준수)", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL 환경 Fixture 활용"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & QA 테스트 문서 평가 자동화"] },

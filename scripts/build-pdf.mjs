@@ -223,9 +223,20 @@ if (onlyPage) {
   const { server, port } = await serveDist();
   const browser = await openBrowser();
   try {
-    const buffer = await printPdf(browser, `http://127.0.0.1:${port}/${onlyPage}`, false, argValue("--section") ?? "s03-projects");
-    writeFileSync(out, buffer);
-    console.log(`[PDF] ${onlyPage}: ${describe(buffer).pages}쪽 -> ${out}`);
+    const shotWidth = Number(argValue("--shot"));
+    if (shotWidth > 0) {
+      // --shot <폭>: PDF 대신 화면 캡처(PNG)를 쓴다. 폭이 좁으면 모바일 화면으로 본다. 높이는 화면 한 장(900px)이다.
+      await browser.send("Emulation.setDeviceMetricsOverride", { width: shotWidth, height: 900, deviceScaleFactor: 1, mobile: shotWidth < 800 });
+      await browser.send("Page.navigate", { url: `http://127.0.0.1:${port}/${onlyPage}` });
+      await sleep(3000);
+      const { data } = await browser.send("Page.captureScreenshot", { format: "png" });
+      writeFileSync(out, Buffer.from(data, "base64"));
+      console.log(`[화면] ${onlyPage}: 폭 ${shotWidth}px -> ${out}`);
+    } else {
+      const buffer = await printPdf(browser, `http://127.0.0.1:${port}/${onlyPage}`, false, argValue("--section") ?? "s03-projects");
+      writeFileSync(out, buffer);
+      console.log(`[PDF] ${onlyPage}: ${describe(buffer).pages}쪽 -> ${out}`);
+    }
   } finally {
     browser.close();
     server.close();

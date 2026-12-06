@@ -25,23 +25,21 @@ function createName(profile) {
   return el("p", { text: profile.name, className: "toc-name", attrs: testAttr(`${TOC_ID}-name`) });
 }
 
-// 문서 이동 링크 줄(profile.links). 이름(profile.name) 바로 아래에 놓인다. (사용자 요청) 링크 사이에는 " | "가 나온다.
+// 문서 이동 버튼(profile.links). 이름(profile.name) 바로 아래에 버튼 모양의 링크가 한 줄에 하나씩 세로로 쌓인다. (사용자 요청)
 // 데이터: [{ label: "이력서", url: "/main", current: true }, { label: "포트폴리오", url: "/portfolio" }]
 // 주소는 루트 기준 상대 경로(/main)로 쓴다. 로컬 서버와 배포 주소에서 모두 같게 동작한다.
-// current가 참인 항목은 지금 페이지이다. 링크로 만들지 않고 굵은 글자로 보여 준다. (aria-current="page")
+// current가 참인 항목은 지금 페이지이다. 링크로 만들지 않고 채운 버튼 모양으로 보여 준다. (aria-current="page")
 function createDocLinks(links) {
   const valid = (Array.isArray(links) ? links : []).filter((link) => link?.label && /^\/[\w-]*$/.test(String(link.url ?? "")));
   if (valid.length === 0) return null;
   const listId = `${TOC_ID}-docs`;
-  const nodes = [];
-  valid.forEach((link, index) => {
-    if (index > 0) nodes.push(document.createTextNode(" | "));
+  const nodes = valid.map((link, index) => {
     const attrs = testAttr(itemId(listId, index));
-    nodes.push(link.current
-      ? el("span", { text: String(link.label), className: "toc-doc-current", attrs: { "aria-current": "page", ...attrs } })
-      : el("a", { text: String(link.label), attrs: { href: String(link.url), ...attrs } }));
+    return link.current
+      ? el("span", { text: String(link.label), className: "toc-doc", attrs: { "aria-current": "page", ...attrs } })
+      : el("a", { text: String(link.label), className: "toc-doc", attrs: { href: String(link.url), ...attrs } });
   });
-  return el("p", { className: "toc-docs", attrs: testAttr(listId) }, nodes);
+  return el("div", { className: "toc-docs", attrs: testAttr(listId) }, nodes);
 }
 
 // 목차를 만든다. 문서에 없는 id를 가리키는 항목은 뺀다. 항목이 없으면 null을 반환한다.

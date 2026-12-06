@@ -1182,10 +1182,19 @@ html {
   }
 }
 
+/* 좁은 화면의 위쪽 바는 두 줄(문서 버튼, 목차)이라 이동 위치 여백이 더 필요하다. 넓은 화면(사이드바)은 64px이다. */
 .site-header,
 .site-main > section,
 .career-worklist-heading {
-  scroll-margin-top: 64px;
+  scroll-margin-top: 112px;
+}
+
+@media (min-width: 1320px) {
+  .site-header,
+  .site-main > section,
+  .career-worklist-heading {
+    scroll-margin-top: 64px;
+  }
 }
 
 .toc {
@@ -1193,6 +1202,8 @@ html {
   top: 0;
   z-index: 50;
   display: flex;
+  /* 좁은 화면에서는 두 줄이다. 1줄: 문서 이동 버튼(이력서 페이지, 포트폴리오 페이지), 2줄: 목차 링크. (사용자 요청) */
+  flex-direction: column;
   gap: var(--space-unit);
   padding: var(--space-unit) var(--space-side);
   background: var(--color-toc-panel);
@@ -1221,7 +1232,6 @@ html {
 .toc-notice,
 .toc-title,
 .toc-name,
-.toc-docs,
 .toc-profile {
   display: none;
   margin: 0;
@@ -1268,6 +1278,39 @@ html {
 
 .toc-contact a {
   color: inherit;
+}
+
+/* 문서 이동 버튼. 좁은 화면(위쪽 바)의 1줄에서 두 버튼이 폭을 반씩 나눈다. 지금 페이지는 목차의 현재 항목과 같은 진한 바탕이다. */
+.toc-docs {
+  display: flex;
+  gap: var(--space-unit);
+}
+
+.toc-doc {
+  flex: 1 1 0;
+  padding: calc(var(--space-unit) * 0.75) calc(var(--space-unit) * 1.5);
+  border: 1px solid var(--color-toc-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-toc-bg);
+  color: var(--color-toc-text);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.toc-doc[aria-current="page"] {
+  border-color: var(--color-toc-active-bg);
+  background: var(--color-toc-active-bg);
+  color: var(--color-toc-active-text);
+}
+
+@media (hover: hover) {
+  a.toc-doc:hover {
+    background: var(--color-toc-hover-bg);
+    text-decoration: none;
+  }
 }
 
 .toc-link {
@@ -1327,21 +1370,20 @@ html {
     overflow: visible;
   }
 
-  /* 문서 이동 링크 줄(이력서 | 포트폴리오). 이름 바로 아래에 놓이고, 이름과 같이 왼쪽 정렬이다. (사용자 요청) */
+  /* 문서 이동 버튼(이력서 페이지, 포트폴리오 페이지). 이름 바로 아래에 한 줄에 하나씩 세로로 쌓인다. (사용자 요청)
+     테두리가 있는 버튼 모양이고, 지금 페이지는 목차의 현재 항목과 같은 진한 바탕이다. */
   .toc-docs {
-    display: block;
-    margin-block-start: var(--space-unit);
+    flex-direction: column;
+    margin-block-start: calc(var(--space-unit) * 1.5);
     padding-inline: calc(var(--space-unit) * 2);
+  }
+
+  .toc-doc {
+    flex: 0 0 auto;
+    padding: var(--space-unit) calc(var(--space-unit) * 1.5);
+    border-radius: calc(var(--radius) / 2);
     font-size: 1.125rem;
     text-align: left;
-  }
-
-  .toc-docs a {
-    color: inherit;
-  }
-
-  .toc-doc-current {
-    font-weight: var(--font-weight-bold);
   }
 
   /* 이름은 인쇄 안내와 목차 제목 사이에 놓이고 왼쪽 정렬이다. */
