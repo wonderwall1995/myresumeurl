@@ -1280,18 +1280,19 @@ html {
   color: inherit;
 }
 
-/* 문서 이동 버튼. 좁은 화면(위쪽 바)의 1줄에서 두 버튼이 폭을 반씩 나눈다. 지금 페이지는 목차의 현재 항목과 같은 진한 바탕이다. */
+/* 문서 이동 버튼. 좁은 화면(위쪽 바)의 1줄에 왼쪽부터 나란히 놓인다. 버튼 폭은 글자 길이에 맞춘다. (사용자 요청)
+   테두리 선은 없다. 다른 페이지 버튼은 연한 주황 바탕, 지금 페이지는 목차의 현재 항목과 같은 진한 바탕이다. */
 .toc-docs {
   display: flex;
+  align-items: flex-start;
   gap: var(--space-unit);
 }
 
 .toc-doc {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   padding: calc(var(--space-unit) * 0.75) calc(var(--space-unit) * 1.5);
-  border: 1px solid var(--color-toc-border);
   border-radius: var(--radius-pill);
-  background: var(--color-toc-bg);
+  background: var(--color-toc-hover-bg);
   color: var(--color-toc-text);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-bold);
@@ -1301,15 +1302,13 @@ html {
 }
 
 .toc-doc[aria-current="page"] {
-  border-color: var(--color-toc-active-bg);
   background: var(--color-toc-active-bg);
   color: var(--color-toc-active-text);
 }
 
 @media (hover: hover) {
   a.toc-doc:hover {
-    background: var(--color-toc-hover-bg);
-    text-decoration: none;
+    text-decoration: underline;
   }
 }
 
@@ -1372,14 +1371,13 @@ html {
 
   /* 문서 이동 버튼(이력서 페이지, 포트폴리오 페이지). 이름 바로 아래에 한 줄에 하나씩 세로로 쌓인다. (사용자 요청)
      테두리가 있는 버튼 모양이고, 지금 페이지는 목차의 현재 항목과 같은 진한 바탕이다. */
+  /* 사이드바: 세로로 쌓고, 왼쪽 여백 없이 목차 항목과 같은 왼쪽 선에서 시작한다. (사용자 요청) */
   .toc-docs {
     flex-direction: column;
     margin-block-start: calc(var(--space-unit) * 1.5);
-    padding-inline: calc(var(--space-unit) * 2);
   }
 
   .toc-doc {
-    flex: 0 0 auto;
     padding: var(--space-unit) calc(var(--space-unit) * 1.5);
     border-radius: calc(var(--radius) / 2);
     font-size: 1.125rem;
