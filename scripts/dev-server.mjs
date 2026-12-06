@@ -37,8 +37,15 @@ const useSample = args.includes("--sample");
 // 목록에 없는 페이지는 거절한다. 그래서 요청이 고를 수 있는 파일은 이 목록뿐이다.
 const dataDir = join(useSample ? previewDir : publicDir, "data", "ko");
 const EDIT_FILES = { main: join(dataDir, "main.js"), portfolio: join(dataDir, "portfolio.js") };
+// X-Dev-Page가 없으면(예전 화면 스크립트가 열린 탭) 요청을 보낸 페이지 주소(Referer)로 고른다. 그래야 엉뚱한 파일에 저장하지 않는다.
 function editFileOf(request) {
-  const page = String(request.headers["x-dev-page"] ?? "/");
+  let referer = "";
+  try {
+    referer = new URL(String(request.headers.referer ?? "")).pathname;
+  } catch {
+    // Referer가 없으면 이력서(main)로 본다.
+  }
+  const page = String(request.headers["x-dev-page"] ?? (referer || "/"));
   const name = page === "/" ? "main" : /^\/([a-z]+)(?:\.html)?$/.exec(page)?.[1] ?? "";
   if (!Object.hasOwn(EDIT_FILES, name)) throw new Error(`편집할 수 없는 페이지: ${page}`);
   return EDIT_FILES[name];
