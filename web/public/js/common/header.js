@@ -54,8 +54,8 @@ function createContactBody(contact, id, resumeLink, docLinks) {
   const resume = createResumeLink(resumeLink, id);
   const docs = createDocLinks(docLinks, id);
   if (!list && !resume && !docs) return null;
-  // 이력서 링크가 연락처 목록 위(맨 위)에 온다. (사용자 요청) 문서 링크 줄은 그 바로 아래에 온다.
-  return el("div", { className: "header-body", attrs: testAttr(partId(id, "body")) }, [resume, docs, list].filter(Boolean));
+  // 이력서 링크가 연락처 목록 위(맨 위)에 온다. 문서 링크 줄은 연락처 목록 아래(맨 아래)에 온다. (사용자 요청)
+  return el("div", { className: "header-body", attrs: testAttr(partId(id, "body")) }, [resume, list, docs].filter(Boolean));
 }
 
 // 문서 링크 줄(header.docLinks). 이력서, 경력 기술서, 포트폴리오 페이지를 서로 잇는다.

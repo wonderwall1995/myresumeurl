@@ -20,8 +20,12 @@ export const mainPage = {
     photo: { src: "/images/profile.jpg", alt: "홍웅기 프로필 사진" },
     // 연락처 Body. 사진 오른쪽에 한 줄씩 나열된다.
     contact: ["ltwayne0@gmail.com", "010-5163-3024", "https://github.com/wonderwall1995", "www.linkedin.com/in/hwk5070252b6"],
-    // 웹 이력서 링크. 사진 오른쪽 칸의 맨 위(이메일 위)에 한 줄로 나온다. 글자가 링크이고 주소는 보이지 않는다. (PDF로 제출할 때 웹 이력서를 열 수 있게)
-    resumeLink: { label: "이력서 Web 링크", url: "https://resume-hwk.ltwayne0.workers.dev/main" },
+    // 문서 링크 줄. 사진 오른쪽 칸의 맨 아래(연락처 아래)에 "이력서 Web 링크 | 포트폴리오 Web 링크"로 나온다.
+    // 글자가 링크이고 주소는 보이지 않는다. PDF에서도 눌러 열 수 있게 전체 주소로 쓴다. (사용자 요청)
+    docLinks: [
+      { label: "이력서 Web 링크", url: "https://resume-hwk.ltwayne0.workers.dev/main" },
+      { label: "포트폴리오 Web 링크", url: "https://resume-hwk.ltwayne0.workers.dev/portfolio" },
+    ],
     // About me. 사진과 연락처 줄 아래에 나오는 별도 영역. 단락은 문자열(줄바꿈은 \n)이다.
     about: {
       heading: "About me…",

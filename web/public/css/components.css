@@ -454,10 +454,11 @@
   font-size: calc(1em + 2pt);
 }
 
-/* 문서 링크 줄(header.docLinks). 웹 이력서 링크 바로 아래에 놓인다. 이력서, 경력 기술서, 포트폴리오를 잇는다. */
+/* 문서 링크 줄(header.docLinks). 연락처 목록 아래(사진 오른쪽 칸의 맨 아래)에 놓인다. 이력서와 포트폴리오의 웹 주소를 잇는다.
+   웹 이력서 링크와 같은 모양이다. 글자는 연락처보다 2pt 크고, 위의 연락처 목록과는 조금 띄운다. (사용자 요청) */
 .doc-links {
-  margin: 0 0 calc(var(--space-unit) / 2);
-  font-weight: 600;
+  margin: calc(var(--space-unit) / 2) 0 0;
+  font-size: calc(1em + 2pt);
 }
 
 /* 머리말 영역
