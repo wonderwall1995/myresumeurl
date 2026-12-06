@@ -1554,3 +1554,10 @@ li:has(> .item-text > .md-symbol:first-child) {
 .md-h3 {
   font-size: var(--md-h3-size);
 }
+
+/* 화면에서만 숨기는 머리말 줄(header.hideRow, 포트폴리오). 인쇄에서는 나온다. (print.css의 .site-header-compact) */
+@media screen {
+  .header-row-print-only {
+    display: none;
+  }
+}
