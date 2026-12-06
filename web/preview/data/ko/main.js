@@ -43,16 +43,9 @@ export const mainPage = {
         heading: "실행 분야",
         groups: [
           { label: "Skill", text: "Playwright, Appium" },
-          { label: "Tooling", text: "Jenkins, Docker, Github, Linear, Hermes Agent" },
+          { label: "Tooling", text: "Jenkins, Docker, Github, Linear, Datagrip, Hermes Agent" },
           { label: "Environment", text: "AWS EC2, Github Projects, Slack, Notion, Google Workspace, PostgreSQL" },
-          { label: "Etc", text: "DaVinci (동영상 편집)" },
-        ],
-      },
-      // 관심 분야 글은 실행 분야 바로 아래에 나온다.
-      focus: {
-        heading: "관심 분야",
-        text: [
-          "Grafana, Jmeter, Postman",
+          { label: "Products language", text: "Typescript, Dart (Flutter)" },
         ],
       },
       // Worklist 제목은 관심 분야 아래, 카드(경력 목록) 위에 나온다. 목차 "경력 기술"의 대상이고 인쇄에서 새 쪽의 시작이다.
