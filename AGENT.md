@@ -1,6 +1,7 @@
 # RULES
 - 작업에 있어, User에게 진행 내용에 대해 이행에 대한 질문을 활용할 것. 코딩 작업시 항시 질문 활용.
 - 한글로 세션 진행 및 작업을 진행할 것.
+- 가운뎃점(·) 사용 금지. 이력서, 포트폴리오, 문서, 커밋 메시지, 답변 모두에 적용한다. 나열은 쉼표(,), 두 동작을 잇는 곳은 "및", 기술 이름 쌍은 "&"를 쓴다.
 - 이모지 사용 금지. 주석에 대한 내용을 **명확한 글쓰기 스타일에 대한 엄격한 제약**으로 진행. (ASD-STE100 Style)
 - 배포 대상 구조 (Cloudflare Workers 정적 에셋 방식, `npx wrangler deploy`): 배포 대상은 `dist/` 폴더뿐이다. `pnpm build`가 `web/public/`과 `web/preview/`를 합쳐 `dist/`를 만든다. `wrangler.jsonc`의 `assets.directory`는 `./dist`로 고정한다.
 

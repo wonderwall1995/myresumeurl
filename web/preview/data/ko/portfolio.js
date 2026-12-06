@@ -31,7 +31,7 @@ export const portfolioPage = {
             {
               type: "image",
               src: "/images/project-1-hd-2.png",
-              alt: "React 웹과 Flutter 앱의 UI·API 병행 테스트 코드, PostgreSQL(Prisma), 테스트 계층을 나타낸 구성도",
+              alt: "React 웹과 Flutter 앱의 UI, API 병행 테스트 코드, PostgreSQL(Prisma), 테스트 계층을 나타낸 구성도",
             },
             {
               type: "head",
@@ -153,7 +153,7 @@ export const portfolioPage = {
             {
               type: "image",
               src: "/images/project-3-hd-1.png",
-              alt: "github-app, DBViewer-tagger, Cypress 웹·모바일과 Hermes Agent, QA를 잇는 맥락 문서 수용과 분석 흐름 구성도",
+              alt: "github-app, DBViewer-tagger, Cypress 웹, 모바일과 Hermes Agent, QA를 잇는 맥락 문서 수용과 분석 흐름 구성도",
             },
             {
               type: "image",
@@ -236,7 +236,7 @@ export const portfolioPage = {
             {
               type: "image",
               src: "/images/project-4-hd-2.png",
-              alt: "DB·CSV 수집부터 볼트 전송까지 DBViewer-tagger의 8단계 작업 흐름도",
+              alt: "DB, CSV 수집부터 볼트 전송까지 DBViewer-tagger의 8단계 작업 흐름도",
             },
             {
               type: "head",
@@ -318,13 +318,13 @@ export const portfolioPage = {
                 {
                   head: "개요",
                   body: [
-                    "**테스트가 없는 웹 제품**에 AI 에이전트(Claude Code · Codex)가 사람과 대화하며\n**테스트 체계**를 세우는 에이전트 하네스입니다.\n테스트 체계는 테스트 설계 문서, 인벤토리, 커버리지 작업목록,\n테스트 패키지, 작성 규칙, 구조 관문으로 이뤄집니다.\n에이전트는 대상 저장소의 **클론** 위에서 일하며, 원본 저장소와 제품 코드는 고치지 않습니다.",
+                    "**테스트가 없는 웹 제품**에 AI 에이전트(Claude Code, Codex)가 사람과 대화하며\n**테스트 체계**를 세우는 에이전트 하네스입니다.\n테스트 체계는 테스트 설계 문서, 인벤토리, 커버리지 작업목록,\n테스트 패키지, 작성 규칙, 구조 관문으로 이뤄집니다.\n에이전트는 대상 저장소의 **클론** 위에서 일하며, 원본 저장소와 제품 코드는 고치지 않습니다.",
                   ],
                 },
                 {
                   head: "설계",
                   body: [
-                    "- 진행 구간: 입고 → 설계 → 대상 · 배정 → 구현 · 관문 → 검증\n- 구간마다 **사람이 결정하는 검토 지점**을 둡니다.\n- 업무 로직은 API 테스트, 화면 연결은 **FE 페이지 하나에 Spec 하나**(Playwright · TS)로 덮습니다.\n- 페이지 사이 흐름은 위험도가 높은 몇 개의 얇은 여정으로 덮습니다.\n- 테스트 파일끼리 import하지 않아 병렬 · 독립 실행이 가능하고, 구조 관문이 이를 검사합니다.\n- 모든 테스트는 인벤토리 ID로 '인벤토리 ↔ 작업목록 ↔ 테스트 파일' 연결을 갖습니다.",
+                    "- 진행 구간: 입고 → 설계 → 대상 및 배정 → 구현 및 관문 → 검증\n- 구간마다 **사람이 결정하는 검토 지점**을 둡니다.\n- 업무 로직은 API 테스트, 화면 연결은 **FE 페이지 하나에 Spec 하나**(Playwright, TS)로 덮습니다.\n- 페이지 사이 흐름은 위험도가 높은 몇 개의 얇은 여정으로 덮습니다.\n- 테스트 파일끼리 import하지 않아 병렬, 독립 실행이 가능하고, 구조 관문이 이를 검사합니다.\n- 모든 테스트는 인벤토리 ID로 '인벤토리 ↔ 작업목록 ↔ 테스트 파일' 연결을 갖습니다.",
                   ],
                 },
                 {
@@ -336,7 +336,7 @@ export const portfolioPage = {
                 {
                   head: "상태",
                   body: [
-                    "알파 단계입니다.\n구조와 지침, 핵심 도구(입고 · 정적 점검 · 인벤토리 추출 · 어댑터 · 구조 관문 · 승격)는 동작하며,\n보고서 생성기와 코드 커버리지 측정 등은 진행 중입니다.",
+                    "알파 단계입니다.\n구조와 지침, 핵심 도구(입고, 정적 점검, 인벤토리 추출, 어댑터, 구조 관문, 승격)는 동작하며,\n보고서 생성기와 코드 커버리지 측정 등은 진행 중입니다.",
                   ],
                 },
               ],

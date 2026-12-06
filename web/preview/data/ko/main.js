@@ -130,7 +130,7 @@ export const mainPage = {
                     },
                     {
                       text: "◆ 위기 관리",
-                      sub: ["⇒ 리소스 부족으로 전체 Fix 불가, **대체 기능 · 접근 경로 기준 Known Issue 선별** 후 리스크 이슈만 Fix", "⇒ 정해진 기한 내 배포, 잔여 Minor 이슈 후속 패치 요청 및 사업부 · C레벨 사전 공유"],
+                      sub: ["⇒ 리소스 부족으로 전체 Fix 불가, **대체 기능, 접근 경로 기준 Known Issue 선별** 후 리스크 이슈만 Fix", "⇒ 정해진 기한 내 배포, 잔여 Minor 이슈 후속 패치 요청 및 사업부, C레벨 사전 공유"],
                     },
                   ],
                 },
@@ -160,11 +160,11 @@ export const mainPage = {
               period: "2024.11 - 2025.01\nQA Manager",
               groups: [
                 {
-                  label: "Web - App 양방향 자동화 시나리오 구축 (Prisma · PostgreSQL)",
+                  label: "Web - App 양방향 자동화 시나리오 구축 (Prisma & PostgreSQL)",
                   items: [
                     {
                       text: "환자 처방 조제에 필요한 방정식 산술 및 CRUD 관련 기능 자동화 코드 작성",
-                      sub: ["▸ DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "▸ 12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "▸ AWS EC2 인스턴스 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma · PostgreSQL로 공유"],
+                      sub: ["▸ DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "▸ 12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "▸ AWS EC2 인스턴스 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma & PostgreSQL로 공유"],
                     },
                     {
                       text: "◆ 결과",
@@ -202,7 +202,7 @@ export const mainPage = {
               period: "2024.03 - 2024.10\nQA Manager",
               groups: [
                 {
-                  label: "CRM - 스케줄링 기능 일원화 · 고도화 프로젝트 (Naver 예약 & LG AICC 콜센터 연동)",
+                  label: "CRM - 스케줄링 기능 일원화 및 고도화 프로젝트 (Naver 예약 & LG AICC 콜센터 연동)",
                   items: [
                     {
                       text: "Naver 예약 & LG AICC 외부 스케줄 등록 프로세스 구축 협업 중 자사 품질 책임",
@@ -260,7 +260,7 @@ export const mainPage = {
       heading: "프로젝트",
       items: [
         { text: "**Test-Architect** (알파)", sub: ["테스트가 없는 웹 제품에 AI 에이전트가 사람과 대화하며 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문"] },
-        { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma · PostgreSQL Fixture"] },
+        { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL Fixture"] },
         { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
         { text: "**GitHub App**", sub: ["GitHub 이벤트를 Hermes Agent와 개별 프로젝트에 전달, PR 코멘트 명령어(/qa) 감지 및 결과 게시"] },
