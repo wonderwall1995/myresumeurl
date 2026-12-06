@@ -48,7 +48,7 @@ export const mainPage = {
           { label: "Test Automation", text: "Playwright, Appium" },
           { label: "Tooling", text: "Jenkins, Docker, GitHub, Linear, Datagrip, Prisma, Claude Code, Hermes Agent" },
           { label: "Environment", text: "AWS EC2, GitHub Projects, Slack, Notion, Google Workspace, PostgreSQL" },
-          { label: "Language", text: "TypeScript, Dart (Flutter)" },
+          { label: "Product Stack", text: "TypeScript, Dart (Flutter)" },
         ],
       },
       // Worklist 제목은 카드(경력 목록) 위에 나온다. 목차 "Worklist"의 대상이고 인쇄에서 새 쪽의 시작이다.
@@ -200,7 +200,7 @@ export const mainPage = {
                   items: [
                     {
                       text: "환자 처방 조제에 필요한 방정식 산술 및 CRUD 관련 기능 자동화 코드 작성",
-                      sub: ["DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "산술식 정합성 검증용 Fixture 12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "AWS EC2 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma & PostgreSQL로 공유"],
+                      sub: ["DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "산술식 정합성 검증용 Fixture 12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "AWS EC2 내 QA Test DB 구축 - Web App 간 동일 Fixture를 Prisma & PostgreSQL로 공유"],
                     },
                     {
                       text: "◆ 결과",
