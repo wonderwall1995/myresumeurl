@@ -6,7 +6,8 @@
 export const mainPage = {
   // 목차. 왼쪽 메뉴(좁은 화면에서는 위쪽 줄). target은 머리말(s00-header) 또는 섹션의 id이다. 문서에 없는 id는 그려지지 않는다.
   // 사이드바 아래쪽에 나오는 이름. 연락처는 header.contact를 그대로 쓴다.
-  sidebar: { name: "홍웅기" },
+  // 사이드바: 이름, 목차 아래의 문서 이동 링크(루트 기준 상대 경로). current는 지금 페이지이다.
+  sidebar: { name: "홍웅기", links: [{ label: "이력서", url: "/main", current: true }, { label: "포트폴리오", url: "/portfolio" }] },
   toc: [
     { label: "인적사항", target: "s00-header" },
     { label: "Worklist", target: "s02-career-worklist-heading" },
@@ -278,12 +279,12 @@ export const mainPage = {
       type: "etc",
       heading: "프로젝트",
       items: [
-        { text: "**Test-Architect** (알파)", sub: ["테스트가 없는 웹 제품에 AI 에이전트가 사람과 대화하며 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문"] },
-        { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL Fixture"] },
-        { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & 테스트 문서 평가 자동화"] },
+        "※ 구성도, 저장소 및 배포 링크, 회고(KPT)는 포트폴리오 문서에 정리했습니다.",
+        { text: "**Test-Architect** (Alpha 26/12)", sub: ["테스트가 없는 웹 제품에 AI 에이전트(Claude Code)가 테스트 체계를 세우는 범용 하네스", "Playwright API 테스트 & 페이지별 Spec 생성, 구조 관문 - Appium 기반 Dart Spec 생성 구현 예정"] },
+        { text: "**Web - App 자동화 테스트 예제 프로젝트**", sub: ["Cypress.io 웹 데모 개량 및 Flutter 앱 구현 (MIT 라이센스 준수)", "Playwright UI/UX & API 혼합 테스트 코드, Appium + Wdio, Prisma & PostgreSQL 환경 Fixture 활용"] },
+        { text: "**헤르메스 - 테스트 게이트**", sub: ["Hermes Agent - Claude Code 연동, 테스트 문서 생성 자동화 & QA 테스트 문서 평가 자동화"] },
         { text: "**DBViewer-tagger**", sub: ["DB 테이블 스냅샷 기반 컬럼 정보 색인, LLM 맥락 문서 작성 및 Hermes Agent - Obsidian 환경 전송"] },
         { text: "**GitHub App**", sub: ["GitHub 이벤트를 Hermes Agent와 개별 프로젝트에 전달, PR 코멘트 명령어(/qa) 감지 및 결과 게시"] },
-        "※ 구성도, 저장소 및 배포 링크, 회고(KPT)는 포트폴리오 문서에 정리했습니다.",
       ],
     },
     // 자기소개 섹션은 잠시 숨김. (사용자 요청 2026-11-26) 다시 쓰려면 아래 주석과 목차(toc)의 자기소개 줄 주석을 푼다.

@@ -25,6 +25,25 @@ function createName(profile) {
   return el("p", { text: profile.name, className: "toc-name", attrs: testAttr(`${TOC_ID}-name`) });
 }
 
+// 문서 이동 링크 줄(profile.links). 목차 링크 목록 바로 아래에 놓인다. 링크 사이에는 " | "가 나온다.
+// 데이터: [{ label: "이력서", url: "/main", current: true }, { label: "포트폴리오", url: "/portfolio" }]
+// 주소는 루트 기준 상대 경로(/main)로 쓴다. 로컬 서버와 배포 주소에서 모두 같게 동작한다.
+// current가 참인 항목은 지금 페이지이다. 링크로 만들지 않고 굵은 글자로 보여 준다. (aria-current="page")
+function createDocLinks(links) {
+  const valid = (Array.isArray(links) ? links : []).filter((link) => link?.label && /^\/[\w-]*$/.test(String(link.url ?? "")));
+  if (valid.length === 0) return null;
+  const listId = `${TOC_ID}-docs`;
+  const nodes = [];
+  valid.forEach((link, index) => {
+    if (index > 0) nodes.push(document.createTextNode(" | "));
+    const attrs = testAttr(itemId(listId, index));
+    nodes.push(link.current
+      ? el("span", { text: String(link.label), className: "toc-doc-current", attrs: { "aria-current": "page", ...attrs } })
+      : el("a", { text: String(link.label), attrs: { href: String(link.url), ...attrs } }));
+  });
+  return el("p", { className: "toc-docs", attrs: testAttr(listId) }, nodes);
+}
+
 // 목차를 만든다. 문서에 없는 id를 가리키는 항목은 뺀다. 항목이 없으면 null을 반환한다.
 // existingIds는 페이지에 실제로 그려진 요소의 id 집합이다. profile은 { name, contact }이다.
 // 위에서 아래로: Made by Claude, 인쇄 안내, 이름, 제목, 링크 목록, (남는 공간) 연락처. 구분선은 없다.
@@ -52,6 +71,7 @@ export function createToc(items, existingIds, profile) {
     createName(profile),
     el("p", { text: "목차", className: "toc-title", attrs: testAttr(`${TOC_ID}-title`) }),
     el("div", { className: "toc-list", attrs: testAttr(`${TOC_ID}-list`) }, links),
+    createDocLinks(profile?.links),
     createProfile(profile),
   ].filter(Boolean);
   return el("nav", { className: "toc", attrs: { "aria-label": "목차", ...testAttr(TOC_ID) } }, parts);

@@ -1221,6 +1221,7 @@ html {
 .toc-notice,
 .toc-title,
 .toc-name,
+.toc-docs,
 .toc-profile {
   display: none;
   margin: 0;
@@ -1324,6 +1325,23 @@ html {
     gap: calc(var(--space-unit) / 2);
     margin-block-start: calc(var(--space-unit) * 2);
     overflow: visible;
+  }
+
+  /* 문서 이동 링크 줄(이력서 | 포트폴리오). 목차 링크 목록 바로 아래에 작은 글자로 놓이고 오른쪽 정렬이다. */
+  .toc-docs {
+    display: block;
+    margin-block-start: calc(var(--space-unit) * 2);
+    padding-inline: calc(var(--space-unit) * 2);
+    font-size: var(--font-size-small);
+    text-align: right;
+  }
+
+  .toc-docs a {
+    color: inherit;
+  }
+
+  .toc-doc-current {
+    font-weight: var(--font-weight-bold);
   }
 
   /* 이름은 인쇄 안내와 목차 제목 사이에 놓이고 왼쪽 정렬이다. */

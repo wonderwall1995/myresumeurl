@@ -91,7 +91,7 @@ export function renderPage(app, page) {
   // 목차는 모든 영역을 그린 뒤에 만든다. 실제로 그려진 id만 가리키게 하기 위해서이다.
   // 화면에서는 CSS가 위치를 정하므로 문서 순서는 맨 앞에 둔다. (키보드 이동 순서가 목차부터 시작한다.)
   const existingIds = new Set([...app.querySelectorAll("[id]")].map((node) => node.id));
-  const toc = createToc(page.toc, existingIds, { name: page.sidebar?.name, contact: page.header?.contact });
+  const toc = createToc(page.toc, existingIds, { name: page.sidebar?.name, contact: page.header?.contact, links: page.sidebar?.links });
   if (toc) app.prepend(toc);
   markPrintPageStarts(app, page.toc);
   markPrintPageNames(app, page.toc);

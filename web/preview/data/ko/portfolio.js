@@ -1,7 +1,8 @@
 // 포트폴리오 페이지의 내용. 이력서(main.js)에서 분리했다. (2026-12-06)
 // 형식 규칙은 public/data/ko/main.js의 주석과 같다.
 export const portfolioPage = {
-  sidebar: { name: "홍웅기" },
+  // 사이드바: 이름, 목차 아래의 문서 이동 링크(루트 기준 상대 경로). current는 지금 페이지이다.
+  sidebar: { name: "홍웅기", links: [{ label: "이력서", url: "/main" }, { label: "포트폴리오", url: "/portfolio", current: true }] },
   toc: [
     { label: "프로젝트", target: "s03-projects" },
   ],
