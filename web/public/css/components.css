@@ -1327,13 +1327,13 @@ html {
     overflow: visible;
   }
 
-  /* 문서 이동 링크 줄(이력서 | 포트폴리오). 목차 링크 목록 바로 아래에 작은 글자로 놓이고 오른쪽 정렬이다. */
+  /* 문서 이동 링크 줄(이력서 | 포트폴리오). 이름 바로 아래에 놓이고, 이름과 같이 왼쪽 정렬이다. (사용자 요청) */
   .toc-docs {
     display: block;
-    margin-block-start: calc(var(--space-unit) * 2);
+    margin-block-start: var(--space-unit);
     padding-inline: calc(var(--space-unit) * 2);
-    font-size: var(--font-size-small);
-    text-align: right;
+    font-size: 1.125rem;
+    text-align: left;
   }
 
   .toc-docs a {

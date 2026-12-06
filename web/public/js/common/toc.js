@@ -25,7 +25,7 @@ function createName(profile) {
   return el("p", { text: profile.name, className: "toc-name", attrs: testAttr(`${TOC_ID}-name`) });
 }
 
-// 문서 이동 링크 줄(profile.links). 목차 링크 목록 바로 아래에 놓인다. 링크 사이에는 " | "가 나온다.
+// 문서 이동 링크 줄(profile.links). 이름(profile.name) 바로 아래에 놓인다. (사용자 요청) 링크 사이에는 " | "가 나온다.
 // 데이터: [{ label: "이력서", url: "/main", current: true }, { label: "포트폴리오", url: "/portfolio" }]
 // 주소는 루트 기준 상대 경로(/main)로 쓴다. 로컬 서버와 배포 주소에서 모두 같게 동작한다.
 // current가 참인 항목은 지금 페이지이다. 링크로 만들지 않고 굵은 글자로 보여 준다. (aria-current="page")
@@ -46,7 +46,7 @@ function createDocLinks(links) {
 
 // 목차를 만든다. 문서에 없는 id를 가리키는 항목은 뺀다. 항목이 없으면 null을 반환한다.
 // existingIds는 페이지에 실제로 그려진 요소의 id 집합이다. profile은 { name, contact }이다.
-// 위에서 아래로: Made by Claude, 인쇄 안내, 이름, 제목, 링크 목록, (남는 공간) 연락처. 구분선은 없다.
+// 위에서 아래로: Made by Claude, 인쇄 안내, 이름, 문서 이동 링크, 제목, 링크 목록, (남는 공간) 연락처. 구분선은 없다.
 // 표시, 안내, 제목, 인적 정보는 넓은 화면(사이드바)에서만 보인다.
 export function createToc(items, existingIds, profile) {
   const links = [];
@@ -69,9 +69,9 @@ export function createToc(items, existingIds, profile) {
     el("p", { text: "Made by Claude", className: "toc-brand", attrs: testAttr(`${TOC_ID}-brand`) }),
     el("p", { text: "※ 목차 UI는 인쇄되지 않습니다.", className: "toc-notice", attrs: testAttr(`${TOC_ID}-notice`) }),
     createName(profile),
+    createDocLinks(profile?.links),
     el("p", { text: "목차", className: "toc-title", attrs: testAttr(`${TOC_ID}-title`) }),
     el("div", { className: "toc-list", attrs: testAttr(`${TOC_ID}-list`) }, links),
-    createDocLinks(profile?.links),
     createProfile(profile),
   ].filter(Boolean);
   return el("nav", { className: "toc", attrs: { "aria-label": "목차", ...testAttr(TOC_ID) } }, parts);
