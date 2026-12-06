@@ -35,6 +35,16 @@ export const portfolioPage = {
           summary: "테스트가 없는 웹 제품에 AI 에이전트가\n사람과 대화하며 테스트 체계를 세우는 하네스",
           blocks: [
             {
+              type: "image",
+              src: "/images/project-5-hd-1.png",
+              alt: "Test-Architect 구조 구간: 런타임 폴더와 대상 저장소 클론, 입고부터 검증까지 4개 구간과 사람이 결정하는 검토 지점 구성도",
+            },
+            {
+              type: "image",
+              src: "/images/project-5-hd-2.png",
+              alt: "Test-Architect 산출물: tests-temp 폴더 구조, 구조 관문의 import 규칙과 인벤토리 ID 연결, ta.py 명령 구성도",
+            },
+            {
               type: "head",
               title: "Test-Architect - 범용 테스트 체계 구축 하네스 (알파)",
               links: [
