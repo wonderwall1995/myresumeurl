@@ -9,7 +9,8 @@ export const mainPage = {
   sidebar: { name: "홍웅기" },
   toc: [
     { label: "인적사항", target: "s00-header" },
-    { label: "경력 기술", target: "s02-career-worklist-heading" },
+    { label: "Worklist", target: "s02-career-worklist-heading" },
+    { label: "경력 기술", target: "s10-career-detail" },
     // { label: "자기소개", target: "s01-intro" }, // 자기소개 숨김 (2026-11-26)
   ],
   header: {
@@ -48,16 +49,15 @@ export const mainPage = {
           { label: "Products language", text: "Typescript, Dart (Flutter)" },
         ],
       },
-      // Worklist 제목은 관심 분야 아래, 카드(경력 목록) 위에 나온다. 목차 "경력 기술"의 대상이고 인쇄에서 새 쪽의 시작이다.
-      worklistHeading: "경력 기술",
+      // Worklist 제목은 카드(경력 목록) 위에 나온다. 목차 "Worklist"의 대상이고 인쇄에서 새 쪽의 시작이다.
+      worklistHeading: "Worklist",
       cards: [
         {
           no: 1,
           company: "벳칭 (Vetching)",
           // 기업명 아래에 한 번 나오는 설명 (제품)
           description: "**B2B 동물병원 EMR - CRM - ERP Web/App 차트**\n**(PlusVet & PlusVetM)**",
-          // 직책 요약 2행, 구분선, 주요 프로젝트 6행(최신순), 그 외 프로젝트 1행.
-          // 주요 프로젝트는 한 일과 결과(◆ 결과, ⇒)로 줄였다. 원문은 git 기록(커밋 2dc11ed의 web/preview/data/ko/career.js)에 있다.
+          // 직책 요약 2행. 프로젝트 행은 경력 기술 섹션(s10-career-detail)에 있다.
           roles: [
             {
               role: "QA Lead",
@@ -89,7 +89,20 @@ export const mainPage = {
                 },
               ],
             },
-            "---",
+          ],
+        },
+      ],
+    },
+    // 경력 기술. Worklist(s02-career) 아래에 나온다. 주요 프로젝트 6행(최신순)과 그 외 프로젝트 1행이다. (사용자 요청)
+    // 주요 프로젝트는 한 일과 결과(◆ 결과, ⇒)로 줄였다. 원문은 git 기록(커밋 2dc11ed의 web/preview/data/ko/career.js)에 있다.
+    {
+      id: "s10-career-detail",
+      type: "career",
+      heading: "경력 기술",
+      cards: [
+        {
+          no: 1,
+          roles: [
             {
               role: "제품 프로젝트",
               period: "2026.03 - 2026.05\nQA Lead",
@@ -164,7 +177,7 @@ export const mainPage = {
                   items: [
                     {
                       text: "환자 처방 조제에 필요한 방정식 산술 및 CRUD 관련 기능 자동화 코드 작성",
-                      sub: ["DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "AWS EC2 인스턴스 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma & PostgreSQL로 공유"],
+                      sub: ["DB 테이블 대상 가변적 데이터 / 고정적 데이터 컬럼별 성격 정의", "12자리 난수 생성 로직 도입, 개별 약제 계산 UI인 Datagrid Cell 대상 Playwright 병렬 실행 테스트", "AWS EC2 내 QA Test DB 구축 - Web App 간 동일 Fixtures를 Prisma & PostgreSQL로 공유"],
                     },
                     {
                       text: "◆ 결과",
@@ -237,7 +250,7 @@ export const mainPage = {
                 {
                   label: "QA 프로젝트",
                   items: [
-                    "Hermes Agent 기반 팀 업무 보고 & 스크럼 공유 자동화, 프로젝트 오케스트레이션 초기 구축",
+                    "Hermes Agent 기반 팀 업무 보고 & 스크럼 공유 자동화, 사이드 프로젝트 오케스트레이션 초기 구축",
                     "DBViewer Tagger (LLM 맥락 문서 작성), TestGate (PR Diff 기반 테스트 결과 평가) 기획",
                     "EC2 라우팅 기반 Test Checklist 생성 자동화 서비스 기획 및 배포",
                     "TypeScript UI/UX 코드 내 data-testid 색인 작업, AST 자동화 코드 기반 testId 색인 서비스 배포",
