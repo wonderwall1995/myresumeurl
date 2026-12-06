@@ -126,12 +126,17 @@ function createAbout(about, id) {
 export function renderHeader(root, data, id) {
   if (!data.name) return;
 
-  const row = el("div", { className: "header-row", attrs: testAttr(partId(id, "row")) }, [
-    createPhotoSlot(data.photo, id),
-    createContactBody(data.contact, id, data.resumeLink, data.docLinks),
-  ].filter(Boolean));
-
-  root.append(el("h1", { text: data.name, attrs: testAttr(partId(id, "name")), edit: "header.name" }), row);
+  root.append(el("h1", { text: data.name, attrs: testAttr(partId(id, "name")), edit: "header.name" }));
+  // hideRow가 참이면 | 사진 | 연락처 | 줄을 그리지 않는다. (포트폴리오 페이지, 사용자 요청)
+  // 연락처 데이터(contact)는 사이드바가 그대로 쓴다.
+  // 줄을 숨긴 머리말은 인쇄에서도 숨긴다. (print.css의 .site-header-compact) 이름만 남은 빈 첫 쪽이 생기지 않게 하기 위해서이다.
+  if (data.hideRow) root.classList.add("site-header-compact");
+  else {
+    root.append(el("div", { className: "header-row", attrs: testAttr(partId(id, "row")) }, [
+      createPhotoSlot(data.photo, id),
+      createContactBody(data.contact, id, data.resumeLink, data.docLinks),
+    ].filter(Boolean)));
+  }
   const about = createAbout(data.about, id);
   if (about) root.append(about);
 }

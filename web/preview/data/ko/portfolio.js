@@ -8,6 +8,8 @@ export const portfolioPage = {
   ],
   header: {
     name: "홍웅기 | 포트폴리오",
+    // 사진과 연락처 줄(s00-header-row)을 숨긴다. 연락처는 사이드바에 나온다. (사용자 요청)
+    hideRow: true,
     contact: ["ltwayne0@gmail.com", "010-5163-3024", "https://github.com/wonderwall1995", "www.linkedin.com/in/hwk5070252b6"],
     resumeLink: { label: "이력서 Web 링크", url: "https://resume-hwk.ltwayne0.workers.dev/main" },
   },

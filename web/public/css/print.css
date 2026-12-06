@@ -166,3 +166,9 @@ html {
 .toc {
   display: none;
 }
+
+/* 사진과 연락처 줄을 숨긴 머리말(header.hideRow, 포트폴리오)은 인쇄에서 이름도 숨긴다.
+   첫 프로젝트(큰 사진 묶음)가 이름 아래에 들어가지 못해, 이름만 남은 빈 첫 쪽이 생기기 때문이다. (사용자 요청) */
+.site-header-compact {
+  display: none;
+}
